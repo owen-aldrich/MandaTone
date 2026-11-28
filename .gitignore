@@ -1,0 +1,23 @@
+# Downloaded model weights and datasets
+/models/
+/datasets/
+
+# Local caches and environments
+.cache/
+.ipynb_checkpoints/
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Local credentials and settings
+.env
+.env.*
+!.env.example
+.aws/
+.codex/
+.agents/
+
+# Operating system files
+.DS_Store
+Thumbs.db
