@@ -1,0 +1,43 @@
+{
+  "status": "GPU_installation_deferred_by_user_CPU_M1_completed",
+  "gpu_name": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+  "vram_MiB": 6144,
+  "driver_version": "591.74",
+  "compute_capability": [
+    8,
+    6
+  ],
+  "project_python": "D:\\Mandarin-APP\\.venv\\Scripts\\python.exe",
+  "configured_jupyter_kernel": "mandatone",
+  "kernel_argv_verified": true,
+  "current_torch_version": "2.11.0+cpu",
+  "current_torch_cuda_version": null,
+  "current_cuda_available": false,
+  "cause": "The existing venv permits global site-packages and currently imports the global CPU-only PyTorch package.",
+  "target_torch_version": "2.11.0+cu128",
+  "target_torchaudio_version": "2.11.0+cu128",
+  "official_wheels_downloaded": true,
+  "official_sha256_verified": true,
+  "wheel_sha256": {
+    "torch-2.11.0+cu128-cp310-cp310-win_amd64.whl": "7c792fe95ad5edaf622cf9e4f5573f5aecf2bc0654c7e866eda6134088f95d72",
+    "torchaudio-2.11.0+cu128-cp310-cp310-win_amd64.whl": "312af3435dc299b8f6e0aa07381a684565970f1b7086b8d07b2fd63f9b3eaeda"
+  },
+  "torch_installed_size_GiB": 4.073,
+  "drive_D_free_GiB": 1.391,
+  "minimum_free_GiB_for_installation": 5,
+  "cuda_installation_started": false,
+  "gpu_tensor_test_executed": false,
+  "fine_tuning_started": true,
+  "notebook_requires_cuda": true,
+  "notebook_gpu_cells_executed": false,
+  "hyperparameters_unchanged": true,
+  "freezing_strategy_unchanged": true,
+  "protected_files_unchanged": true,
+  "global_python_torch_unchanged": true,
+  "official_installation_source": "https://pytorch.org/get-started/previous-versions/#v2110",
+  "active_training_device": "cpu",
+  "cpu_training_results": "C:\\Users\\Owen\\MandaTone-artifacts\\M1\\results",
+  "cpu_training_completed": true,
+  "gpu_execution_tested": false,
+  "gpu_configuration_report_is_historical": true
+}

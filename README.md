@@ -1,4 +1,55 @@
-# Mandarin Learning Application
+# MandaTone
+
+## Struktur project dan tahapan
+
+```text
+Mandarin-APP/
+├── datasets/
+│   ├── MCAE-Monosyllable/
+│   ├── OMPAL-corpus/
+│   └── processed/
+├── notebooks/
+│   ├── 01_model_setup.ipynb
+│   ├── 02_data_preparation.ipynb
+│   ├── 03_baseline.ipynb
+│   ├── 04_fine_tuning.ipynb
+│   ├── 05_augmentation.ipynb
+│   ├── 06_hyperparameter_tuning.ipynb
+│   ├── 07_final_evaluation.ipynb
+│   └── 08_model_integration.ipynb
+├── models/
+│   ├── pretrained/
+│   │   ├── toneme-wav2vec2-base-version3/
+│   │   └── paraformer-zh/
+│   ├── M1/
+│   ├── M2/
+│   └── M3/
+├── results/
+│   ├── metrics/
+│   └── plots/
+├── application/
+│   ├── frontend/
+│   └── backend/
+├── .venv/
+├── requirements.txt
+├── README.md
+└── .gitignore
+```
+
+| Notebook | Tahapan | Status |
+| --- | --- | --- |
+| `01_model_setup.ipynb` | Pretrained Model Setup dan Pretrained Model Testing | Sudah dijalankan; hasil aktual dipertahankan |
+| `02_data_preparation.ipynb` | Data Validation dan Data Preprocessing | Selesai; hasil audio dan CSV tersimpan |
+| `03_baseline.ipynb` | Baseline Evaluation (M0) | Selesai pada validation set bersih; test set belum dievaluasi |
+| `04_fine_tuning.ipynb` | Fine-Tuning (M1) | Selesai: CPU FP32, 10 epoch, checkpoint terbaik epoch 10; artefak pada C: |
+| `05_augmentation.ipynb` | Audio Augmentation dan Fine-Tuning (M2) | Kerangka, belum dijalankan |
+| `06_hyperparameter_tuning.ipynb` | Hyperparameter Tuning (M3) | Kerangka, belum dijalankan |
+| `07_final_evaluation.ipynb` | Perbandingan performa M0–M3 | Kerangka, belum dijalankan |
+| `08_model_integration.ipynb` | Integrasi Tone.me dan Paraformer-zh | Kerangka, belum dijalankan |
+
+Akuisisi dataset dilakukan manual dan tidak memerlukan notebook. `datasets/processed/` berisi audio hasil preprocessing serta manifest train/validation/test yang disimpan sekali untuk semua eksperimen. `models/M1`, `models/M2`, `models/M3`, dan folder aplikasi masih menunggu tahap berikutnya; `results/metrics` berisi laporan analisis/validation/preprocessing aktual, bukan metrik baseline atau hasil training.
+
+Notebook 01 dan 02 dapat dijalankan dari root project maupun folder `notebooks`; kode menentukan root project sebelum membuka dataset/checkpoint. Output tersimpan berasal dari run aktual sebelum penataan folder, sehingga beberapa log lama masih menunjukkan lokasi checkpoint sebelumnya; kode pemuatannya sudah mengarah ke `models/pretrained/`.
 
 ## Instalasi library
 
@@ -6,7 +57,7 @@ Gunakan Python 3.10 atau lebih baru. Jalankan instalasi melalui terminal. Gunaka
 
 ```powershell
 python -m venv .venv
-.\.venv\Scripts\python.exe -m pip install "torch==2.11.0" "torchaudio==2.11.0" "transformers==4.57.6" "huggingface_hub==0.36.2" "safetensors==0.7.0" "funasr==1.4.29" "numpy==1.26.4" "umap-learn==0.5.9.post2" notebook ipykernel
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
 .\.venv\Scripts\python.exe -m ipykernel install --prefix .venv --name mandatone --display-name "Python (MandaTone)"
 .\.venv\Scripts\python.exe -m notebook
 ```
@@ -17,6 +68,10 @@ python -m venv .venv
 - `huggingface_hub`: dependensi akses Hugging Face Hub.
 - `safetensors`: membaca file bobot model.
 - `funasr`: memuat Paraformer beserta frontend dan tokenizer. Dependensinya mencakup PyYAML untuk membaca konfigurasi YAML.
+- `soundfile` dan `scipy`: dependensi FunASR yang juga digunakan untuk membaca satu audio WAV dan menyesuaikan sample rate di memori pada uji fungsi Tone.me.
+- `pandas` dan `openpyxl`: membaca ground truth dari Excel dan menampilkan tabel hasil smoke testing.
+- `matplotlib`: tersedia untuk visualisasi hasil analisis/evaluasi saat diperlukan.
+- `scikit-learn`: menghitung Accuracy, Macro Precision/Recall/F1, classification report, dan confusion matrix pada baseline.
 
 NumPy dan UMAP dikunci pada versi yang kompatibel dengan lingkungan setup. Notebook menonaktifkan backend TensorFlow opsional pada Transformers karena kedua model menggunakan PyTorch.
 
@@ -26,7 +81,7 @@ Notebook memilih `cuda` jika `torch.cuda.is_available()` bernilai `True`; selain
 
 ## Model Tone.me lokal
 
-Pada workspace pengembangan, file model sudah tersedia di `models/toneme-wav2vec2-base-version3/`:
+Pada workspace pengembangan, file model sudah tersedia di `models/pretrained/toneme-wav2vec2-base-version3/`:
 
 - `model.safetensors`: bobot checkpoint.
 - `config.json`: arsitektur dan label output.
@@ -37,11 +92,23 @@ Sumber: [cge7/wav2vec2-base-version3](https://huggingface.co/cge7/wav2vec2-base-
 
 Checkpoint adalah bobot model yang disimpan. File tersebut diperlukan untuk menggunakan pretrained model, tetapi **tidak perlu diunduh ulang setiap kali notebook dijalankan**. Download hanya diperlukan jika file lokal belum ada, hilang, rusak, atau sengaja ingin menggunakan revisi lain.
 
-Notebook `01_toneme_testing.ipynb` langsung membaca model lokal menggunakan `local_files_only=True`. Jalankan notebook dari folder project. Isinya memuat model dan processor, memeriksa kecocokan bobot, lalu menampilkan arsitektur, jumlah parameter, kebutuhan input, dan label. Tidak ada instalasi, download, inference, atau fine-tuning di dalam notebook.
+Notebook `notebooks/01_model_setup.ipynb` langsung membaca model lokal menggunakan `local_files_only=True`. Jalankan notebook dari folder project. Bagian A memuat model dan processor, memeriksa kecocokan bobot, lalu menampilkan informasi model dan menguji delapan audio pada Tone.me. Tidak ada instalasi, download, evaluasi seluruh dataset, atau fine-tuning di dalam notebook.
+
+### Uji audio Tone.me
+
+Bagian A menguji delapan sampel dari `datasets/MCAE-Monosyllable/Audio files/neutral/`: `101001`, `401001`, `102006`, `402003`, `103004`, `403002`, `104002`, dan `404002` (semuanya `.wav`). Sampel mewakili nada 1–4 dari penutur 1 dan 4. Filename, pinyin, ground truth, penutur, serta ekspresi dibaca langsung dari metadata Excel; tidak ada penentuan ground truth berdasarkan prediksi model.
+
+WAV sampel adalah PCM 16-bit, mono, 48 kHz. Kode membaca audio sebagai float32 dan menyesuaikan sample rate ke 16 kHz pada salinan di memori sebelum processor dan model dipanggil. File WAV asli tidak ditulis ulang dan durasi tidak dipotong.
+
+Pemeriksaan memastikan output tiap sampel berbentuk `(1, 6)` dan tidak mengandung NaN/infinity. Notebook menampilkan filename, pinyin, ground truth, predicted tone, label checkpoint, dan confidence softmax. Confidence dihitung dari seluruh enam kelas dan belum tentu terkalibrasi. Fingerprint SHA-256 seluruh parameter dan buffer dibandingkan sebelum/sesudah inference. Tidak dihitung accuracy/F1/confusion matrix dari sampel kecil ini; ini bukan baseline M0.
+
+### Mapping label Tone.me
+
+Pemetaan ditelusuri pada [kode training pembuat Tone.me](https://github.com/tone-me/tone-me/blob/3349ccd72e9dacbd12cd351c9d0d6e61abb5aa54/model/train_data.py#L42-L54) dan [contoh inference untuk checkpoint yang sama](https://github.com/tone-me/tone-me/blob/3349ccd72e9dacbd12cd351c9d0d6e61abb5aa54/model/outside.py). Indeks/label 1–4 mewakili nada 1–4, 5 adalah nada netral, dan 0 adalah kelas cadangan untuk penomoran. Prediksi kelas 0 tidak dipaksakan menjadi nada, dan kelas 5 tidak dibuang. Tidak ada perubahan pada classifier atau konfigurasi pretrained. Ekspresi neutral MCAE tidak sama dengan nada netral.
 
 ## Model Paraformer-zh lokal
 
-Model kedua dimuat pada bagian B dalam notebook yang sama. Folder `models/paraformer-zh/` berisi:
+Model kedua dimuat pada bagian B dalam notebook yang sama. Folder `models/pretrained/paraformer-zh/` berisi:
 
 - `model.pt`: bobot pretrained.
 - `config.yaml`: konfigurasi model dan frontend audio.
@@ -52,13 +119,343 @@ Model kedua dimuat pada bagian B dalam notebook yang sama. Folder `models/parafo
 
 Sumber: [funasr/paraformer-zh](https://huggingface.co/funasr/paraformer-zh), revisi `d7811ee3ac581fbcfdeb37c98c6ba674028433dc`. Bobot sekitar 880,5 MB, dan seluruh file yang digunakan sekitar 889 MB. Model dimuat melalui FunASR menggunakan path lokal dan `disable_update=True`.
 
-Bagian Paraformer menampilkan ringkasan encoder/decoder, jumlah parameter, input mono 16 kHz, dan ukuran vocabulary. `pred_timestamp=True` disiapkan untuk penggunaan mendatang. Jalur timestamp diverifikasi dari implementasi Paraformer pada FunASR 1.4.29 dan konfigurasi `CharTokenizer`, tanpa memanggil inference. Timestamp nantinya berupa pasangan `[start_ms, end_ms]` mengikuti karakter/token hasil decoding; ketepatan segmentasi suku kata tetap perlu diuji menggunakan audio.
+Bagian Paraformer menampilkan ringkasan encoder/decoder, jumlah parameter, input mono 16 kHz, dan ukuran vocabulary. Jalur timestamp diperiksa pada implementasi FunASR 1.4.29 dan konfigurasi `CharTokenizer`, lalu diuji menggunakan audio kalimat lokal dengan `pred_timestamp=True`.
+
+### Uji audio Paraformer
+
+Bagian B menguji tiga audio native OMPAL: `00100101.wav`, `00100102.wav`, dan `00100103.wav` di `datasets/OMPAL-corpus/wav/SPEAKER01001/`. Teks referensi dibaca dari `native_scores.json`. Audio asli adalah PCM 16-bit, mono, 16 kHz. Tidak ada audio atau checkpoint tambahan yang diunduh.
+
+Notebook menampilkan transkripsi Hanzi, teks referensi, jumlah Hanzi dan timestamp, timestamp mentah, serta tabel karakter-waktu jika jumlahnya cocok. Format timestamp adalah `[start_ms, end_ms]` dalam milidetik relatif terhadap awal audio; pembagian dengan 1.000 menghasilkan detik. Pemeriksaan mencakup jumlah pasangan, urutan/rentang waktu, serta fingerprint parameter/buffer sebelum dan sesudah inference. Batas waktu ketat diperiksa terpisah dari toleransi 100 ms terhadap durasi audio. Selisih aktual ditampilkan dan timestamp tidak dikoreksi atau dipotong. Ini pemeriksaan bentuk dan konsistensi keluaran, bukan validasi ketepatan alignment akustik. Teks campuran bahasa dapat mempunyai unit token/kata berbeda.
+
+### Hasil smoke testing lokal
+
+Pengujian berjalan di CPU dengan checkpoint lokal. Seluruh forward pass Tone.me menghasilkan logits finite berukuran `(1, 6)`.
+
+| Audio MCAE | Pinyin | Ground truth | Predicted tone | Confidence softmax |
+| --- | --- | ---: | ---: | ---: |
+| 101001.wav | a | 1 | 2 | 0,8541 |
+| 401001.wav | a | 1 | 2 | 0,8046 |
+| 102006.wav | ü | 2 | 2 | 0,9669 |
+| 402003.wav | e | 2 | 2 | 0,9646 |
+| 103004.wav | i | 3 | 2 | 0,9312 |
+| 403002.wav | o | 3 | 3 | 0,8510 |
+| 104002.wav | o | 4 | 4 | 0,9507 |
+| 404002.wav | o | 4 | 4 | 0,9735 |
+
+Prediksi yang berbeda dengan ground truth dipertahankan apa adanya. Hasil delapan sampel ini tidak digunakan untuk menyimpulkan akurasi atau performa baseline.
+
+| Audio OMPAL | Transkripsi Paraformer aktual | Jumlah Hanzi/timestamp | Durasi WAV | Akhir timestamp | Melebihi durasi |
+| --- | --- | ---: | ---: | ---: | ---: |
+| 00100101.wav | 他 们 都 很 忙 | 5 / 5 | 2.500 ms | 2.580 ms | 80 ms |
+| 00100102.wav | 我 家 有 四 口 人 | 6 / 6 | 2.600 ms | 2.639 ms | 39 ms |
+| 00100103.wav | 爸 爸 妈 妈 哥 哥 和 我 | 8 / 8 | 2.700 ms | 2.760 ms | 60 ms |
+
+Jumlah timestamp cocok dengan jumlah Hanzi dan intervalnya terurut pada tiga sampel. Namun, akhir timestamp melewati durasi WAV sebesar 39–80 ms. Dengan demikian dukungan timestamp per karakter berhasil diamati, sementara ketepatan alignment dan penanganan batas audio masih perlu diperiksa pada tahap integrasi mendatang; hasil ini tidak membuktikan segmentasi presisi. Contoh timestamp pertama `00100101.wav`: karakter `他` pada `[1109, 1170]` ms, yaitu mulai 1,109 detik dan berakhir 1,170 detik.
+
+Fingerprint parameter/buffer kedua model sebelum dan sesudah inference tetap sama. SHA-256 kedua file checkpoint, metadata MCAE, dan sebelas file audio uji juga tidak berubah.
+
+Kedua model diuji terpisah. Tidak ada keluaran Paraformer yang diteruskan ke Tone.me. Pretrained Model Testing telah selesai. `notebooks/02_data_preparation.ipynb` berisi Data Validation dan Data Preprocessing; tahap setup/testing tidak menjalankan preprocessing, splitting, baseline, fine-tuning, augmentation, tuning, atau integrasi. Data Preprocessing yang kemudian disetujui dikerjakan terpisah di bagian B notebook 02.
 
 Paraformer tidak di-fine-tune. Tidak ada model tambahan VAD, punctuation, speaker diarization, atau NLLB yang diunduh pada tahap ini.
 
+## Dataset utama: MCAE-Monosyllable, ekspresi netral
+
+MCAE-Monosyllable menggantikan Tone Perfect sebagai dataset utama untuk eksperimen klasifikasi nada. Sumber dataset: [OSF MCAE-Monosyllable](https://osf.io/h3uem/).
+
+File lokal MCAE berada di `datasets/MCAE-Monosyllable/`, terpisah dari OMPAL:
+
+```text
+datasets/
+├── MCAE-Monosyllable/
+│   ├── Audio files/
+│   ├── raw data/
+│   ├── corpus information.xlsx
+│   └── Files description.txt
+└── OMPAL-corpus/
+```
+
+Isi folder MCAE:
+
+- `Audio files/`: rekaman audio asli per suku kata, termasuk seluruh kategori emosi.
+- `corpus information.xlsx`: metadata utama, termasuk nama audio, label nada, penutur, pinyin, emosi tervalidasi, dan fitur akustik.
+- `Files description.txt`: dokumentasi struktur dan penamaan dataset; baca sebelum analisis.
+- `raw data/tone and pinyin information.xlsx`: referensi tambahan nada, pinyin, dan contoh Hanzi.
+
+### Kriteria subset eksperimen
+
+- Pilih audio yang **awalnya direkam berekspresi neutral**, ditandai kode `01`, `02`, `03`, atau `04` pada digit kedua–ketiga `filename` sesuai `Files description.txt`, dan dikonfirmasi melalui kolom `original recording emotion type`.
+- Audio tersebut juga harus memiliki `emotioncode = neutral` setelah validasi emosi.
+- Gunakan kolom `tone` sebagai ground truth dengan nilai 1, 2, 3, atau 4.
+- Sertakan seluruh enam penutur melalui kolom `actress`, selama datanya lolos validasi.
+- Cocokkan `filename` dengan nama audio. Jangan mengambil label nada dari kode emosi pada nama file.
+
+Ekspresi netral adalah keadaan emosi penutur, bukan nada kelima. Audio berekspresi netral tetap mencakup nada 1 sampai 4. Pemilihan ini bertujuan memfokuskan eksperimen pada karakteristik nada tanpa tambahan variasi emosional.
+
+Filtering dilakukan di Python pada metadata dengan menggabungkan kedua kondisi neutral dan syarat `tone` 1–4. Data Filtering ini termasuk Data Preprocessing, tetapi pada pemeriksaan saat ini pemilihan hanya dilakukan di memori; tidak ada audio yang dikonversi atau dipindahkan. File audio emosional tetap berada di folder asli dan tidak dihapus. Subset yang memenuhi kriteria dan lolos Data Validation menjadi dasar training, validation, dan testing; pembagian data belum dilakukan.
+
+### Hasil pemeriksaan lokal
+
+Pembacaan metadata lokal dengan Python menemukan 18.089 baris data dan 18.089 file WAV. Filter **awalnya direkam neutral dan dinilai neutral**, dengan label nada 1–4, menghasilkan **9.081 kandidat audio dari enam penutur**; seluruh audio yang terpilih ditemukan di disk.
+
+Angka 9.425 merupakan jumlah baris dengan `emotioncode = neutral` dan nada 1–4 tanpa syarat ekspresi rekaman awal. Sebanyak 344 di antaranya awalnya direkam dengan ekspresi lain, sehingga tidak termasuk kriteria gabungan yang dipilih untuk penelitian ini. Jumlah 9.081 masih merupakan kandidat sebelum validasi kualitas dan label.
+
+| Label nada | Jumlah audio netral |
+| --- | ---: |
+| 1 | 2.500 |
+| 2 | 1.945 |
+| 3 | 2.460 |
+| 4 | 2.176 |
+| Total | 9.081 |
+
+Ini merupakan pemeriksaan metadata dan keberadaan file, bukan hasil evaluasi model atau validasi kebenaran pengucapan nada. Validasi emosi oleh manusia juga tidak otomatis menjamin ketepatan pengucapan nada. Format audio, kualitas waveform, dan konsistensi label diperiksa pada bagian Data Validation.
+
+Catatan untuk Data Validation: `101006.wav` memiliki `tone = 2` dan pinyin `ü` pada metadata utama; tabel referensi nada/pinyin juga mencantumkan nada 2. Namun, kode rekaman `01` dan kolom `original recording emotion type` menunjukkan `Neutral first tone`. Ketidaksesuaian informasi ini perlu ditelusuri, tanpa otomatis mengganti label atau menghapus audio. Ground truth yang dibaca untuk saat ini tetap kolom `tone`; distribusi di atas memasukkan entri tersebut sebagai nada 2.
+
+### Rencana eksperimen Tone.me
+
+| Skenario | Bobot awal | Perlakuan |
+| --- | --- | --- |
+| M0 | Pretrained asli | Evaluasi tanpa fine-tuning |
+| M1 | Pretrained asli | Fine-tuning dengan audio netral |
+| M2 | Pretrained asli | Fine-tuning dengan audio netral dan augmentasi suara bising |
+| M3 | Pretrained asli | Fine-tuning dengan audio netral, augmentasi suara bising, dan hyperparameter tuning |
+
+### Konfigurasi batch size dan padding
+
+| Eksperimen | Batch size training | Ketentuan |
+| --- | --- | --- |
+| M1 | Awal 8 | Konfigurasi awal, belum terbukti optimal |
+| M2 | Sama dengan M1; awal 8 | Menjaga perbandingan pengaruh augmentasi tetap adil |
+| M3 | Kandidat 4, 8, 16, 32 | Diuji sesuai kapasitas GPU; dipilih berdasarkan performa validation set |
+
+Batch size 8 merupakan titik awal untuk menyeimbangkan pemakaian memori GPU dan kestabilan gradien, bukan hasil optimasi. Belum ada uji kapasitas GPU atau training yang dilakukan.
+
+Gunakan **dynamic padding berdasarkan audio terpanjang dalam setiap batch**, tanpa melakukan padding permanen seluruh dataset ke panjang maksimum global. Padding tidak berarti memotong audio; strategi truncation tetap diputuskan terpisah berdasarkan hasil validation.
+
+Jika batch size M1 perlu diubah karena kapasitas GPU, M2 mengikuti nilai yang sama. Catat batch size aktual, batas memori, dan konfigurasi gradient accumulation jika nanti digunakan; jangan mengubah effective batch size M1/M2 secara diam-diam. Kandidat M3 yang tidak muat di GPU dicatat sebagai tidak layak pada perangkat tersebut, tanpa menggantinya dengan nilai lain secara diam-diam. Pemilihan batch size memakai validation set, sedangkan test set tetap untuk evaluasi akhir.
+
+Setiap skenario dimulai dari bobot pretrained asli, bukan melanjutkan checkpoint skenario sebelumnya. Evaluasi akhir akan menggunakan test set yang sama, dengan kondisi clean dan noisy. Hyperparameter dipilih menggunakan validation set. Preprocessing sudah menghasilkan salinan audio dan split berbasis penutur. Baseline M0 pada validation bersih selesai; augmentation, fine-tuning, dan hyperparameter tuning belum dijalankan.
+
+Mapping enam label output Tone.me telah ditelusuri melalui kode pembuat model seperti dijelaskan di atas. Evaluasi M0 seluruh dataset belum dijalankan dan tidak ada perubahan pada classifier atau konfigurasi pretrained.
+
+Paraformer-zh tidak digunakan untuk segmentasi dataset ini karena audio sudah per suku kata. Paraformer tetap disiapkan untuk transkripsi dan timestamp rekaman pengguna pada tahap integrasi aplikasi.
+
+## Data Validation MCAE
+
+Bagian A `notebooks/02_data_preparation.ipynb` memeriksa metadata keseluruhan dan mendekode seluruh 18.089 WAV. Screening kualitas difokuskan pada 9.081 kandidat penelitian. Tidak ada penghapusan, perbaikan metadata, normalisasi, trimming, resampling, splitting, atau perubahan dataset asli.
+
+| Pemeriksaan | Hasil aktual |
+| --- | --- |
+| Missing values pada kolom penting | 0 setelah pembacaan teks Excel diperiksa |
+| Duplikasi baris metadata/filename | 0 |
+| Audio hilang atau tanpa metadata | 0 |
+| File kosong, gagal decode, frame tidak sesuai, NaN/infinity | 0 dari 18.089 WAV |
+| Label di luar nada 1–4 / ID penutur di luar 1–6 | 0 |
+| Perbedaan nada metadata dengan tabel referensi kandidat | 0 |
+| Perbedaan durasi metadata > 1 ms | 0 |
+| Audio identik | 1 pasangan; identik pada byte file dan waveform |
+| Audio seluruhnya hening / level rendah / proporsi atau tepi silence berlebih | 0 kandidat menurut ambang screening |
+| Indikasi clipping | 5 kandidat, memerlukan tinjauan |
+| Durasi di luar ambang tinjauan | 23 kandidat, semuanya panjang 1,507–1,909 detik |
+
+### Temuan yang perlu diputuskan
+
+- `602282.wav` dan `603282.wav` merupakan audio identik, sama-sama penutur 6 dan pinyin `zhei`, tetapi berlabel nada 2 dan 3. Ini konflik label pada waveform yang sama; hash tidak menentukan label mana yang benar. Keduanya masih disimpan.
+- `101006.wav` memiliki nada 2 di metadata utama dan tabel referensi, sedangkan informasi rekaman awal menyebut first tone. Ground truth belum diubah atau digantikan dengan kode filename; perlu konfirmasi pengucapan sebelum mengambil keputusan penanganan.
+- Indikasi clipping: `103139.wav`, `304112.wav`, `404339.wav`, `603195.wav`, `603210.wav`. Run near-full-scale hanya 3–6 sampel, sehingga flag ini tidak otomatis berarti audio harus dibuang.
+- Sebanyak 23 kandidat berdurasi lebih dari 1,50 detik ditandai untuk ditinjau. Tidak ada kandidat kurang dari 0,15 detik. Durasi panjang sendiri belum membuktikan audio invalid.
+
+Total terdapat 31 filename kandidat unik dalam daftar temuan. Flag clipping/durasi mencakup 28 kandidat; angka ini tidak mencakup pasangan duplikat berlabel konflik dan catatan `101006.wav`. Seluruh kandidat **tetap 9.081 sebelum dan sesudah validation**. Pada waktu validation belum ada jumlah sesudah preprocessing; hasil tahap berikutnya kini dijelaskan pada bagian Data Preprocessing di bawah.
+
+### Pembacaan pinyin dan ambang screening
+
+Pembacaan pandas default sempat menafsirkan pinyin literal `nan` sebagai missing. Pemeriksaan sel Excel asli mengonfirmasi 48 baris berisi teks `nan`, termasuk 23 kandidat penelitian; nilai itu bukan sel kosong. Validation menggunakan `keep_default_na=False` dan tetap memeriksa nilai kosong/NA secara eksplisit. Ini penyesuaian parser, bukan pengisian atau perbaikan metadata sumber. Pembacaan CSV pada tahap berikutnya juga harus mempertahankan pinyin tersebut.
+
+Ambang yang digunakan bersifat heuristik dan dicatat di notebook/JSON: RMS frame 20 ms <= -50 dBFS untuk silence, rasio frame silence >= 50%, silence awal/akhir >= 0,30 detik, RMS keseluruhan < -40 dBFS, dan durasi tinjauan < 0,15 atau > 1,50 detik. Near-full-scale adalah amplitudo absolut >= 0,999; flag clipping risk muncul bila proporsi >= 0,1% atau run >= 3 sampel. Semua flag merupakan kandidat tinjauan, bukan keputusan eksklusi atau bukti kesalahan nada.
+
+### Laporan yang disimpan
+
+- `results/metrics/data_validation_audio_checks.csv`: satu baris per WAV, path relatif terhadap root, integritas, hash file/waveform, dan screening kualitas kandidat.
+- `results/metrics/data_validation_findings.csv`: 35 baris temuan untuk 31 filename unik; satu file dapat memiliki beberapa kategori temuan.
+- `results/metrics/data_validation_summary.json`: ringkasan jumlah, ambang, konflik label, dan status bahwa preprocessing belum dimulai.
+
+Laporan sudah diuji baca ulang tanpa bergantung pada variabel notebook lain. Data asli dipertahankan. Preprocessing kemudian dijalankan setelah instruksi persetujuan pengguna, dengan kebijakan konservatif yang dicatat pada bagian berikutnya. Laporan validation asli tetap dipertahankan sebagai rekaman hasil sebelum penanganan.
+
+## Hasil Data Preprocessing
+
+Bagian B `notebooks/02_data_preparation.ipynb` sudah dijalankan secara mandiri, membaca metadata dan laporan validation tersimpan tanpa mengulang validation. Dataset asli tetap utuh. Tidak ada baseline, fine-tuning, augmentation, atau hyperparameter tuning yang dijalankan.
+
+### Kebijakan penanganan temuan
+
+- `602282.wav` dan `603282.wav` tidak dimasukkan ke processed karena waveform identik dengan label nada 2/3 yang konflik. Keduanya tetap tersedia di sumber untuk ditinjau.
+- `101006.wav` tidak dimasukkan sementara karena informasi nada rekaman awal masih belum terselesaikan. Metadata utama/reference tetap berlabel 2, tidak diganti mengikuti filename. Pengecualian ini konservatif dan bukan kesimpulan bahwa label 2 pasti salah.
+- Lima indikasi clipping singkat dan 23 durasi panjang tetap dipertahankan dengan `validation_flags`. Flag heuristik saja belum membuktikan audio tidak layak. Tidak ada declipping, denoise, atau pemotongan otomatis.
+- Pinyin literal `nan` dipertahankan, termasuk seluruh 23 rekaman terkait dalam data retained.
+
+| Tahap | Jumlah audio |
+| --- | ---: |
+| Sumber keseluruhan | 18.089 |
+| Kandidat awal sesuai kedua kondisi neutral dan tone 1?4 | 9.081 |
+| Dikecualikan sementara dari artefak processed | 3 |
+| Audio processed tersimpan | 9.078 |
+
+### Format audio dan durasi
+
+Semua 9.078 audio retained diresample dari 48 kHz ke **16 kHz**, sesuai processor Tone.me. Seluruh sumber sudah mono, sehingga tidak ada konversi stereo-ke-mono yang diperlukan. Hasil disimpan sebagai **WAV FLOAT (float32)** di `datasets/processed/audio/`. Float32 menghindari kuantisasi/clamping baru ke PCM16 setelah resampling. Peak maksimum output aktual adalah 1,088514 akibat rekonstruksi filter; nilai tersebut dipertahankan, tidak dinormalisasi atau dipotong.
+
+Setiap output dibaca ulang dan dibandingkan dengan array hasil resampling. Jumlah frame harus sesuai pembulatan resampling; selisih durasi maksimal dibatasi satu sampel output. Tidak ada trimming, truncation, atau padding permanen. **Dynamic padding mengikuti audio terpanjang dalam batch nanti saat training**, bukan disimpan ke WAV. Truncation saat ini tidak diterapkan.
+
+### Speaker-based split yang dipertahankan untuk semua eksperimen
+
+Alokasi ditetapkan langsung sesuai keputusan penelitian: train penutur 1, 3, 5, 6; validation penutur 2; test penutur 4. Kode cukup menandai baris menggunakan `actress.isin(...)`, tanpa pencarian kombinasi atau skor alokasi. Jumlah audio mengikuti ukuran kelompok penutur, tidak dipaksa tepat 70/15/15. Pembagian dan CSV yang sudah tersimpan tetap dipertahankan.
+
+| Split | Penutur | Audio | Nada 1 | Nada 2 | Nada 3 | Nada 4 |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| Train | 1, 3, 5, 6 | 6.093 | 1.678 | 1.273 | 1.630 | 1.512 |
+| Validation | 2 | 1.444 | 403 | 287 | 411 | 343 |
+| Test | 4 | 1.541 | 419 | 383 | 418 | 321 |
+| Total | 6 penutur terpisah | 9.078 | 2.500 | 1.943 | 2.459 | 2.176 |
+
+Proporsi nada (%) per split:
+
+| Split | Nada 1 | Nada 2 | Nada 3 | Nada 4 |
+| --- | ---: | ---: | ---: | ---: |
+| Train | 27,54 | 20,89 | 26,75 | 24,82 |
+| Validation | 27,91 | 19,88 | 28,46 | 23,75 |
+| Test | 27,19 | 24,85 | 27,13 | 20,83 |
+
+Seluruh split memiliki keempat nada. Tidak ada tumpang tindih penutur, filename/path, maupun waveform identik antarsplit. Validasi/test masing-masing hanya mewakili satu penutur, sehingga evaluasi nanti tetap sensitif pada identitas tersebut; split ini tidak membuktikan generalisasi pada semua penutur baru.
+
+### Artefak mandiri dan penggunaan kembali
+
+```text
+datasets/processed/
+??? audio/                 # 9.078 WAV mono 16 kHz float32
+??? train.csv              # 6.093 baris
+??? validation.csv         # 1.444 baris
+??? test.csv               # 1.541 baris
+```
+
+Kolom wajib `audio_path`, `tone`, `speaker`, dan `pinyin` tersedia di setiap CSV. Kolom tambahan mencatat filename, path sumber, durasi, peak, sample rate/channel, split, validation flags, dan hash waveform processed. `audio_path` serta `source_audio_path` relatif terhadap root project, sehingga bisa dipindahkan bersama folder project.
+
+Notebook 04-07 masih mempunyai loader manifest untuk tahap berikutnya, tanpa training/evaluasi yang dijalankan. Notebook 03 sudah berisi baseline dan hanya membaca `validation.csv` sesuai cakupan tugas M0 saat ini. File hasil preprocessing dapat dimuat pada proses Python baru tanpa variabel Data Preparation. Gunakan `pd.read_csv(..., keep_default_na=False)` agar pinyin `nan` tidak menjadi missing. Ketika membaca waveform, gabungkan `PROJECT_DIR / row.audio_path`.
+
+Ketiga manifest yang sama harus digunakan M0?M3 serta evaluasi akhir; jangan membuat split baru pada tiap notebook. Augmentasi training nantinya hanya pada train set, tuning memakai validation set, dan test set untuk evaluasi akhir. Kode preprocessing menolak menimpa audio berbeda atau manifest dengan isi berbeda agar split tidak berubah diam-diam.
+
+Laporan aktual:
+
+- `results/metrics/data_preprocessing_exclusions.csv`: tiga pengecualian dengan alasan, label, penutur, dan pinyin.
+- `results/metrics/data_preprocessing_split_distribution.csv`: jumlah/persentase nada per split.
+- `results/metrics/data_preprocessing_summary.json`: kebijakan, perubahan jumlah, format output, alokasi penutur, dan hasil pemeriksaan overlap.
+
+Seluruh file sumber diverifikasi terhadap SHA-256 hasil validation ketika dibaca. Inventaris ukuran/mtime seluruh sumber dan hash metadata diperiksa tidak berubah. Hasil validation dan notebook model dipertahankan. Bagian Data Understanding telah dihapus dari notebook agar alur lebih ringkas. Hasil preprocessing digunakan pada baseline M0 berikut tanpa memproses ulang data.
+
+## Baseline M0 - validation set bersih
+
+`notebooks/03_baseline.ipynb` mengevaluasi pretrained Tone.me asli pada seluruh **1.444 audio validation dari penutur 2**, hanya dengan membaca `validation.csv`. Train, test set, dan OMPAL tidak digunakan. Tidak ada augmentation, preprocessing ulang, classifier baru, optimizer, atau pembaruan bobot.
+
+Audio mono 16 kHz dibaca dari hasil preprocessing dan dinormalisasi oleh processor asli. Inference memakai satu audio per langkah agar hasil tidak dipengaruhi padding rekaman lain; tidak ada truncation. Ini konfigurasi inference, bukan perubahan batch size training M1/M2. Evaluasi berjalan di CPU.
+
+Mapping 1-4 adalah nada utama, 5 nada netral, dan 0 cadangan. Argmax tetap memakai enam output asli. Prediksi 0/5, jika ada, dihitung salah terhadap ground truth 1-4; tidak dipaksa menjadi kelas lain. Pada run ini tidak ada prediksi 0/5. Macro metrics dihitung untuk label 1-4, dan confusion matrix mempunyai empat baris ground truth dengan enam kolom prediksi agar semua audio terhitung.
+
+| Metrik | Hasil validation M0 |
+| --- | ---: |
+| Accuracy | 64,89% |
+| Macro Precision | 76,41% |
+| Macro Recall | 68,56% |
+| Macro F1 | 63,20% |
+
+| Nada | Precision | Recall | F1 | Support |
+| --- | ---: | ---: | ---: | ---: |
+| 1 | 99,29% | 68,98% | 81,41% | 403 |
+| 2 | 39,07% | 99,65% | 56,13% | 287 |
+| 3 | 79,27% | 15,82% | 26,37% | 411 |
+| 4 | 88,00% | 89,80% | 88,89% | 343 |
+
+Performa awal belum merata antar nada. Nada 4 mempunyai F1 tertinggi (88,89%); nada 3 paling lemah dengan recall 15,82% dan F1 26,37%. Nada 2 memiliki recall tertinggi, tetapi model memprediksinya 732 kali padahal ground truth nada 2 hanya 287 audio, sehingga precision-nya rendah. Pertukaran terbesar adalah **nada 3 menjadi nada 2: 305 dari 411 audio nada 3 (74,21%)**; pertukaran nada 1 menjadi 2 juga terjadi pada 122 audio.
+
+Contoh kesalahan aktual: `201366.wav` (pinyin `ca`, nada 1 menjadi 2, confidence 0,969476), `203225.wav` (`hen`, nada 3 menjadi 2, confidence 0,968236), dan `204201.wav` (`kei`, nada 4 menjadi 2, confidence 0,927796). Confidence tinggi belum menjamin prediksi benar. Semua contoh dan kesalahan tetap disimpan tanpa mengubah label.
+
+Perhatian fine-tuning berikutnya adalah meningkatkan pengenalan nada 3 dan mengurangi kecenderungan memilih nada 2 sambil mempertahankan performa kelas lain. Metrik tidak membuktikan penyebab akustik tertentu atau menjamin fine-tuning akan memperbaikinya. Validation hanya berisi satu penutur held-out; hasil ini belum mengukur semua penutur baru.
+
+Artefak mandiri di `results/M0/`:
+
+- `metrics.json`: metrik, identitas split, mapping label, versi library, konfigurasi inference, serta hash checkpoint/manifest.
+- `predictions.csv`: prediksi dan confidence seluruh 1.444 audio, termasuk enam skor kelas.
+- `classification_report.csv` dan `confusion_matrix.csv`: laporan tiap nada dan matrix jumlah.
+- `confusion_matrix.png` dan `per_tone_performance.png`: visualisasi untuk laporan.
+- `misclassifications.csv`: semua prediksi yang salah.
+- `analysis.md`: kesimpulan berdasarkan hasil aktual.
+
+State model dan SHA-256 file checkpoint sebelum/sesudah inference tetap sama. Manifest validation serta notebook 01/02 tidak berubah. **M0 saat ini adalah evaluasi validation bersih, bukan Final Evaluation test set.** Pada perbandingan akhir, evaluasi semua M0-M3 pada test set yang sama dengan protokol inference yang konsisten; jangan membandingkan metrik validation ini dengan metrik test model lain.
+
+Evaluasi M0 selesai pada tahap ini. Test set dan augmentation belum dijalankan. Status M1 dijelaskan pada bagian berikut.
+
+## Partial Fine-Tuning M1 pada CPU
+
+Pengguna telah menyetujui training M1 pada CPU FP32 menggunakan konfigurasi yang telah disiapkan. **Selesai: 10 epoch dan evaluasi ulang checkpoint terbaik pada validation**. Hasil aktual tersedia di bawah. Tidak ada instalasi ulang PyTorch atau perubahan hyperparameter; konfigurasi CUDA sebelumnya ditunda karena ruang drive D terbatas. PyTorch tetap `2.11.0+cpu` dalam interpreter `.venv` proyek yang mewarisi paket global.
+
+Hanya Transformer layer 9-12, projector, dan classifier yang trainable. CNN, Transformer 1-8, feature projection, positional convolution, encoder layer norm, dan parameter lainnya frozen. Total parameter 94.570.118; trainable 28.549.894 (30,19%); frozen 66.020.224. Optimizer hanya menerima parameter trainable. Enam output dan mapping asli dipertahankan; SpecAugment nonaktif, dropout bawaan aktif saat training.
+
+Konfigurasi: CPU 4 thread, FP32, batch 8, learning rate konstan 3e-5, AdamW, weight decay 0.01, maksimum 10 epoch, patience 3, Cross-Entropy tanpa class weights, seed 42. Pemilihan checkpoint menggunakan validation Macro F1 label 1-4. Tidak ada perubahan split, preprocessing ulang, augmentation, tuning, atau penggunaan test/OMPAL. Train 6.093 audio (penutur 1, 3, 5, 6), validation 1.444 audio (penutur 2). Train memakai dynamic padding nol setelah normalisasi per rekaman; validation/evaluasi memakai batch 1 agar konsisten dengan M0.
+
+Pemeriksaan aktual sebelum pemuatan model pada run yang berjalan: RAM total 19,71 GiB, tersedia 3,25 GiB, kapasitas commit Windows tersedia 9,33 GiB, dan C kosong 41,07 GiB. Memori bobot, gradien trainable, dan state AdamW dihitung sekitar 0,67 GiB, di luar aktivasi/runtime. Setelah batch berjalan, RAM fisik bebas sekitar 2,2 GiB. Progress bar dan ETA diperbarui berdasarkan kecepatan aktual.
+
+### Lokasi artefak pada drive C
+
+```text
+C:/Users/Owen/MandaTone-artifacts/M1/
+  best/                 # model.safetensors, config.json, preprocessor_config.json
+  last/resume.pt        # satu checkpoint terakhir untuk melanjutkan training
+  results/              # konfigurasi, progress, history, metrik, prediksi, grafik
+```
+
+File `results/M1/artifact_locations.json` dalam proyek menunjuk ke ketiga lokasi tersebut. `results/M1/training_config.json` dan `preflight.json` berisi salinan metadata kecil; model/audio tidak digandakan ke D. Notebook 07 nantinya membaca lokasi model terbaik dari file lokasi, lalu memakai `AutoModelForAudioClassification.from_pretrained(model_dir)` dan processor yang disimpan. Model safetensors bisa dipakai pada CPU atau GPU yang sudah memiliki PyTorch CUDA tanpa training ulang. GPU tidak diuji pada run CPU ini.
+
+Salinan laporan, prediksi, riwayat training, dan grafik M1 tersedia di `results/M1/` proyek agar hasil dapat dibaca langsung setelah clone dari GitHub. File lokasi mencatat penyimpanan pada komputer pengembangan; sesuaikan path jika model dipindahkan ke perangkat lain. Bobot model, dataset, dan checkpoint resume tidak ikut diunggah ke GitHub.
+
+### Resume training
+
+Hanya best dan last dipertahankan. Last disimpan sesudah batch pertama, setiap 50 batch selesai, sebelum validation, dan sesudah setiap epoch. Penulisan last memakai file sementara lalu replace agar checkpoint sebelumnya tetap valid saat proses terputus. Penghentian mendadak dapat kehilangan paling banyak 49 batch sejak checkpoint periodik terakhir; batch yang belum tercatat dihitung ulang.
+
+Last memuat model, optimizer, epoch, posisi batch, urutan shuffle, akumulasi loss/accuracy, history, skor terbaik, patience, serta RNG Python/NumPy/PyTorch. Jalankan notebook 04 dari kernel baru untuk resume otomatis dari lokasi yang sama. Manifest, bobot sumber, dan seluruh hyperparameter diperiksa konsistensinya. Untuk resume pada GPU nanti, dukungan CUDA harus dipasang atas instruksi terpisah lalu pilihan device diganti ke `cuda:0`; checkpoint dimuat dengan `map_location="cpu"` dan state optimizer dipindahkan ke device tujuan. Hasil lintas perangkat tidak dijamin identik bit demi bit. Checkpoint hanya dimuat dari file lokal buatan proyek sendiri, sesuai [panduan resmi PyTorch](https://docs.pytorch.org/tutorials/recipes/recipes/saving_and_loading_a_general_checkpoint.html).
+
+Checkpoint terbaik sudah dimuat ulang untuk evaluasi seluruh validation. Metrik, classification report, confusion matrix, prediksi, contoh salah, kurva loss/accuracy/Macro F1, analisis, dan verification.json sudah disimpan ke folder hasil C. Tidak ada perbandingan M0-M3 di notebook 04; perbandingan akhir disediakan untuk notebook 07. Tahap berhenti pada M1, tanpa melanjutkan M2.
+
+### Hasil aktual M1 — validation bersih
+
+Training selesai 10 epoch, 7.620 optimizer step, sekitar 97 menit 5 detik termasuk validation per epoch. Batas maksimum epoch tercapai; early stopping tidak terpicu. Checkpoint terbaik adalah epoch 10 berdasarkan validation Macro F1 dan telah dimuat ulang untuk evaluasi.
+
+| Metrik | Hasil |
+| --- | ---: |
+| Accuracy | 90,93% |
+| Macro Precision | 92,53% |
+| Macro Recall | 90,22% |
+| Macro F1 | 90,91% |
+| Validation loss | 0,3865 |
+
+Prediksi benar 1.313 dari 1.444 audio, salah 131. Tidak ada prediksi kelas 0/5. F1 per nada: nada 1 95,51%; nada 2 90,15%; nada 3 88,04%; nada 4 89,95%. Kesalahan terbesar adalah nada 4 menjadi 3 (61 audio). Nada 2 menjadi 3 sebanyak 28 audio; nada 3 menjadi 2 sebanyak 6 audio. Tidak ada perbandingan dengan M0 atau eksperimen lain pada laporan ini.
+
+| Epoch | Train Loss | Validation Loss | Train Accuracy | Validation Accuracy | Validation Macro F1 |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 1 | 0,1962 | 0,4204 | 93,09% | 87,60% | 87,48% |
+| 2 | 0,1396 | 0,4855 | 95,08% | 86,43% | 85,79% |
+| 3 | 0,1100 | 0,4436 | 96,26% | 87,88% | 87,60% |
+| 4 | 0,0969 | 0,5174 | 96,87% | 86,29% | 86,04% |
+| 5 | 0,0751 | 0,4581 | 97,54% | 87,67% | 88,05% |
+| 6 | 0,0821 | 0,4280 | 97,23% | 88,78% | 88,82% |
+| 7 | 0,0630 | 0,4460 | 97,83% | 88,78% | 88,93% |
+| 8 | 0,0604 | 0,5702 | 98,18% | 87,05% | 87,29% |
+| 9 | 0,0496 | 0,4996 | 98,39% | 87,88% | 88,12% |
+| 10 | 0,0496 | 0,3865 | 98,33% | 90,93% | 90,91% |
+
+Grafik `training_curves.png` menampilkan Training Loss vs Validation Loss, training/validation accuracy, dan validation Macro F1 per epoch. Train loss turun, validation loss berfluktuasi, dan terdapat gap accuracy sekitar 7,40 poin persentase pada epoch 10. Hal ini perlu diperhatikan sebagai potensi overfitting, sementara validation loss epoch terakhir juga merupakan yang terendah. Hasil hanya validation satu penutur yang turut digunakan untuk pemilihan model; generalisasi akhir menunggu notebook 07.
+
+Metrik dan confusion matrix berhasil dihitung ulang dari prediksi tersimpan. Seluruh 66.020.224 parameter frozen tidak berubah; 68 tensor trainable berubah. Model dan optimizer berhasil dimuat dari last checkpoint pada CPU tanpa training/update tambahan. Seluruh code cell notebook 04 telah dijalankan tanpa error pada run selesai; notebook 01–03, manifest, requirements, dan pretrained lolos audit tidak berubah. Grafik telah diperiksa secara visual. Tidak ada instalasi ulang library, penggunaan test set, OMPAL, augmentation, atau hyperparameter tuning. GPU belum diuji.
+
 ## Dataset OMPAL
 
-Pada workspace pengembangan, dataset asli tersedia di `datasets/OMPAL-corpus/`. Dokumentasi, anotasi, pembagian data dari sumber, dan lisensi dipertahankan di folder tersebut. Dataset belum diproses atau digunakan untuk training. Tone Perfect masih menunggu akses.
+Pada workspace pengembangan, dataset asli tersedia di `datasets/OMPAL-corpus/`. Dokumentasi, anotasi, pembagian data dari sumber, dan lisensi dipertahankan di folder tersebut. Dataset belum diproses atau digunakan untuk training, dan tidak masuk subset eksperimen utama MCAE netral yang diputuskan saat ini.
 
 ## Setelah clone dari GitHub
 
@@ -67,8 +464,8 @@ Folder `models/`, `datasets/`, dan cache lokal dikecualikan melalui `.gitignore`
 Untuk menjalankan notebook pada komputer lain:
 
 1. Pasang library sesuai petunjuk di atas.
-2. Unduh `model.safetensors`, `config.json`, dan `preprocessor_config.json` dari [file model pada revisi yang digunakan](https://huggingface.co/cge7/wav2vec2-base-version3/tree/80bcaaa38d30bc6160bb5737442d36745e61f841), lalu simpan di `models/toneme-wav2vec2-base-version3/`. Model card `README.md` dapat disimpan bersama file tersebut.
-3. Unduh file Paraformer yang disebutkan di atas dari [revisi sumber](https://huggingface.co/funasr/paraformer-zh/tree/d7811ee3ac581fbcfdeb37c98c6ba674028433dc) ke `models/paraformer-zh/`.
-4. Jalankan `01_toneme_testing.ipynb` dari folder project. Dataset tidak diperlukan untuk pemeriksaan pemuatan kedua model ini.
+2. Unduh `model.safetensors`, `config.json`, dan `preprocessor_config.json` dari [file model pada revisi yang digunakan](https://huggingface.co/cge7/wav2vec2-base-version3/tree/80bcaaa38d30bc6160bb5737442d36745e61f841), lalu simpan di `models/pretrained/toneme-wav2vec2-base-version3/`. Model card `README.md` dapat disimpan bersama file tersebut.
+3. Unduh file Paraformer yang disebutkan di atas dari [revisi sumber](https://huggingface.co/funasr/paraformer-zh/tree/d7811ee3ac581fbcfdeb37c98c6ba674028433dc) ke `models/pretrained/paraformer-zh/`.
+4. Jalankan `notebooks/01_model_setup.ipynb` dari folder project. Dataset tidak diperlukan untuk pemeriksaan pemuatan kedua model ini.
 
 Untuk memperoleh OMPAL, unduh arsip dari [repository sumber](https://github.com/phantomhsieh/OMPAL-corpus/tree/98df343ab6e0b1523c45720f8bcec512e689e35b) dan simpan isinya di `datasets/OMPAL-corpus/`. Pertahankan README, lisensi CC BY 4.0, dan informasi sitasi dari sumber.

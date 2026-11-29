@@ -1,0 +1,19 @@
+{
+  "status": "passed",
+  "num_validation_audio": 1444,
+  "metrics_recomputed": {
+    "accuracy": 0.9092797783933518,
+    "macro_precision": 0.9253044122772529,
+    "macro_recall": 0.9022064800740242,
+    "macro_f1": 0.9091112167288788
+  },
+  "best_epoch_verified": 10,
+  "frozen_parameter_elements_unchanged": 66020224,
+  "trainable_tensors_changed": 68,
+  "resume_model_and_optimizer_loaded_on_cpu": true,
+  "optimizer_steps": 7620,
+  "epochs_completed": 10,
+  "notebook_all_cells_executed_without_errors": true,
+  "source_data_and_pretrained_and_notebooks_01_to_03_unchanged": true,
+  "gpu_execution_tested": false
+}

@@ -1,0 +1,117 @@
+{
+  "stage": "data_validation_only",
+  "dataset_modified": false,
+  "preprocessing_started": false,
+  "thresholds": {
+    "frame_ms": 20,
+    "silent_frame_dbfs": -50,
+    "high_silence_ratio": 0.5,
+    "edge_silence_s": 0.3,
+    "low_rms_dbfs": -40,
+    "near_full_scale": 0.999,
+    "clipping_fraction": 0.001,
+    "clipping_run_samples": 3,
+    "short_duration_s": 0.15,
+    "long_duration_s": 1.5,
+    "metadata_duration_tolerance_s": 0.001
+  },
+  "metadata_rows": 18089,
+  "all_wav_files": 18089,
+  "neutral_scope_rows": 9081,
+  "candidate_rows": 9081,
+  "literal_nan_pinyin_rows": 48,
+  "literal_nan_pinyin_candidates": 23,
+  "excel_parser_keep_default_na": false,
+  "missing_values_all_metadata": {
+    "filename": 0,
+    "tone": 0,
+    "actress": 0,
+    "pinyin": 0,
+    "emotioncode": 0,
+    "original recording emotion type": 0,
+    "duration": 0
+  },
+  "missing_values_candidates": {
+    "filename": 0,
+    "tone": 0,
+    "actress": 0,
+    "pinyin": 0,
+    "emotioncode": 0,
+    "original recording emotion type": 0,
+    "duration": 0
+  },
+  "exact_duplicate_metadata_rows": 0,
+  "duplicate_metadata_filename_rows": 0,
+  "invalid_tone_rows_all_metadata": 0,
+  "invalid_tone_rows_neutral_scope": 0,
+  "invalid_speaker_rows": 0,
+  "invalid_filename_rows": 0,
+  "initial_tone_label_disagreements": [
+    {
+      "filename": "101006",
+      "pinyin": "ü",
+      "tone": 2,
+      "original recording emotion type": "Neutral first tone"
+    }
+  ],
+  "reference_tone_comparison": {
+    "available": true,
+    "duplicate_filename_rows": 0,
+    "missing_candidate_ids": 0,
+    "tone_disagreements": 0
+  },
+  "missing_audio_ids": [],
+  "missing_candidate_audio_ids": [],
+  "audio_without_metadata_ids": [],
+  "duplicate_audio_id_files": 0,
+  "integrity_problem_files": 0,
+  "integrity_problem_candidates": 0,
+  "audio_duplicate_checks": {
+    "file_sha256": {
+      "groups_all_audio": 1,
+      "files_in_groups_all_audio": 2,
+      "candidate_files_in_any_duplicate_group": 2,
+      "groups_with_multiple_candidates": 1
+    },
+    "waveform_sha256": {
+      "groups_all_audio": 1,
+      "files_in_groups_all_audio": 2,
+      "candidate_files_in_any_duplicate_group": 2,
+      "groups_with_multiple_candidates": 1
+    }
+  },
+  "conflicting_duplicate_waveform_groups": 1,
+  "conflicting_duplicate_waveforms": [
+    {
+      "filename": "602282",
+      "audio_path": "datasets/MCAE-Monosyllable/Audio files/neutral/602282.wav",
+      "candidate": true,
+      "tone": 2,
+      "actress": 6,
+      "pinyin": "zhei",
+      "waveform_sha256": "1091ac6bd05aac12f606814007f5dc9e486d1843272e4d67d0d4cddccdc6b746"
+    },
+    {
+      "filename": "603282",
+      "audio_path": "datasets/MCAE-Monosyllable/Audio files/neutral/603282.wav",
+      "candidate": true,
+      "tone": 3,
+      "actress": 6,
+      "pinyin": "zhei",
+      "waveform_sha256": "1091ac6bd05aac12f606814007f5dc9e486d1843272e4d67d0d4cddccdc6b746"
+    }
+  ],
+  "quality_flag_counts_candidates": {
+    "flag_silent_file": 0,
+    "flag_low_level": 0,
+    "flag_high_silence": 0,
+    "flag_edge_silence": 0,
+    "flag_clipping_risk": 5,
+    "flag_duration_review": 23
+  },
+  "unique_quality_flagged_candidates": 28,
+  "metadata_duration_disagreements": 0,
+  "candidate_count_after_validation": 9081,
+  "preprocessing_count_after": null,
+  "note": "Tidak ada penghapusan/perbaikan. Flag memerlukan tinjauan dan persetujuan sebelum preprocessing."
+}

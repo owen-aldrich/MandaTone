@@ -1,0 +1,4 @@
+filename,tone,actress,pinyin,reason
+101006,2,1,ü,initial recording tone conflicts with metadata; pending manual review
+602282,2,6,zhei,identical waveform with conflicting tone 2/3; awaiting resolution
+603282,3,6,zhei,identical waveform with conflicting tone 2/3; awaiting resolution

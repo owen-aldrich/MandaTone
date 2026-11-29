@@ -1,0 +1,20 @@
+bagian,status,parameters
+CNN feature extractor,frozen,4200448
+Feature projection,frozen,395008
+Positional convolution,frozen,4719488
+Encoder layer norm,frozen,1536
+Transformer layer 1,frozen,7087872
+Transformer layer 2,frozen,7087872
+Transformer layer 3,frozen,7087872
+Transformer layer 4,frozen,7087872
+Transformer layer 5,frozen,7087872
+Transformer layer 6,frozen,7087872
+Transformer layer 7,frozen,7087872
+Transformer layer 8,frozen,7087872
+Transformer layer 9,trainable,7087872
+Transformer layer 10,trainable,7087872
+Transformer layer 11,trainable,7087872
+Transformer layer 12,trainable,7087872
+Head: projector,trainable,196864
+Head: classifier,trainable,1542
+Parameter lain (termasuk mask embedding),frozen,768

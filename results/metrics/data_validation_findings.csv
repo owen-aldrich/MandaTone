@@ -1,0 +1,36 @@
+category,filename,audio_path,detail
+initial_tone_label_disagreement,101006,,tone=2; original=Neutral first tone
+duplicate_file_sha256,602282,datasets/MCAE-Monosyllable/Audio files/neutral/602282.wav,aa3c8f6e79ac04f0fcbe969daee73a039b647fa53dbb4ce08fb995747609a4e8
+duplicate_file_sha256,603282,datasets/MCAE-Monosyllable/Audio files/neutral/603282.wav,aa3c8f6e79ac04f0fcbe969daee73a039b647fa53dbb4ce08fb995747609a4e8
+duplicate_waveform_sha256,602282,datasets/MCAE-Monosyllable/Audio files/neutral/602282.wav,1091ac6bd05aac12f606814007f5dc9e486d1843272e4d67d0d4cddccdc6b746
+duplicate_waveform_sha256,603282,datasets/MCAE-Monosyllable/Audio files/neutral/603282.wav,1091ac6bd05aac12f606814007f5dc9e486d1843272e4d67d0d4cddccdc6b746
+duplicate_audio_conflicting_tones,602282,datasets/MCAE-Monosyllable/Audio files/neutral/602282.wav,tone=2; speaker=6; waveform=1091ac6bd05aac12f606814007f5dc9e486d1843272e4d67d0d4cddccdc6b746
+duplicate_audio_conflicting_tones,603282,datasets/MCAE-Monosyllable/Audio files/neutral/603282.wav,tone=3; speaker=6; waveform=1091ac6bd05aac12f606814007f5dc9e486d1843272e4d67d0d4cddccdc6b746
+flag_clipping_risk,103139,datasets/MCAE-Monosyllable/Audio files/neutral/103139.wav,Heuristik screening; bukan keputusan membuang data
+flag_clipping_risk,304112,datasets/MCAE-Monosyllable/Audio files/neutral/304112.wav,Heuristik screening; bukan keputusan membuang data
+flag_clipping_risk,404339,datasets/MCAE-Monosyllable/Audio files/neutral/404339.wav,Heuristik screening; bukan keputusan membuang data
+flag_clipping_risk,603195,datasets/MCAE-Monosyllable/Audio files/neutral/603195.wav,Heuristik screening; bukan keputusan membuang data
+flag_clipping_risk,603210,datasets/MCAE-Monosyllable/Audio files/neutral/603210.wav,Heuristik screening; bukan keputusan membuang data
+flag_duration_review,302112,datasets/MCAE-Monosyllable/Audio files/neutral/302112.wav,Heuristik screening; bukan keputusan membuang data
+flag_duration_review,302157,datasets/MCAE-Monosyllable/Audio files/neutral/302157.wav,Heuristik screening; bukan keputusan membuang data
+flag_duration_review,302218,datasets/MCAE-Monosyllable/Audio files/neutral/302218.wav,Heuristik screening; bukan keputusan membuang data
+flag_duration_review,302369,datasets/MCAE-Monosyllable/Audio files/neutral/302369.wav,Heuristik screening; bukan keputusan membuang data
+flag_duration_review,302415,datasets/MCAE-Monosyllable/Audio files/neutral/302415.wav,Heuristik screening; bukan keputusan membuang data
+flag_duration_review,303005,datasets/MCAE-Monosyllable/Audio files/neutral/303005.wav,Heuristik screening; bukan keputusan membuang data
+flag_duration_review,303018,datasets/MCAE-Monosyllable/Audio files/neutral/303018.wav,Heuristik screening; bukan keputusan membuang data
+flag_duration_review,303062,datasets/MCAE-Monosyllable/Audio files/neutral/303062.wav,Heuristik screening; bukan keputusan membuang data
+flag_duration_review,303132,datasets/MCAE-Monosyllable/Audio files/neutral/303132.wav,Heuristik screening; bukan keputusan membuang data
+flag_duration_review,303142,datasets/MCAE-Monosyllable/Audio files/neutral/303142.wav,Heuristik screening; bukan keputusan membuang data
+flag_duration_review,303156,datasets/MCAE-Monosyllable/Audio files/neutral/303156.wav,Heuristik screening; bukan keputusan membuang data
+flag_duration_review,303157,datasets/MCAE-Monosyllable/Audio files/neutral/303157.wav,Heuristik screening; bukan keputusan membuang data
+flag_duration_review,303167,datasets/MCAE-Monosyllable/Audio files/neutral/303167.wav,Heuristik screening; bukan keputusan membuang data
+flag_duration_review,303199,datasets/MCAE-Monosyllable/Audio files/neutral/303199.wav,Heuristik screening; bukan keputusan membuang data
+flag_duration_review,303218,datasets/MCAE-Monosyllable/Audio files/neutral/303218.wav,Heuristik screening; bukan keputusan membuang data
+flag_duration_review,303283,datasets/MCAE-Monosyllable/Audio files/neutral/303283.wav,Heuristik screening; bukan keputusan membuang data
+flag_duration_review,303300,datasets/MCAE-Monosyllable/Audio files/neutral/303300.wav,Heuristik screening; bukan keputusan membuang data
+flag_duration_review,303302,datasets/MCAE-Monosyllable/Audio files/neutral/303302.wav,Heuristik screening; bukan keputusan membuang data
+flag_duration_review,303319,datasets/MCAE-Monosyllable/Audio files/neutral/303319.wav,Heuristik screening; bukan keputusan membuang data
+flag_duration_review,303327,datasets/MCAE-Monosyllable/Audio files/neutral/303327.wav,Heuristik screening; bukan keputusan membuang data
+flag_duration_review,303410,datasets/MCAE-Monosyllable/Audio files/neutral/303410.wav,Heuristik screening; bukan keputusan membuang data
+flag_duration_review,303415,datasets/MCAE-Monosyllable/Audio files/neutral/303415.wav,Heuristik screening; bukan keputusan membuang data
+flag_duration_review,403367,datasets/MCAE-Monosyllable/Audio files/neutral/403367.wav,Heuristik screening; bukan keputusan membuang data

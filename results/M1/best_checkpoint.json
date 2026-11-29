@@ -1,0 +1,6 @@
+{
+  "epoch": 10,
+  "validation_macro_f1": 0.9091112167288788,
+  "checkpoint_sha256": "03e35c8d87ea1271ef9b5952964fb4572a1a5e3e6cb7b682bbc19d205a23ad56",
+  "run_id": "dee5c320293040c183dd306d2d8814bb"
+}

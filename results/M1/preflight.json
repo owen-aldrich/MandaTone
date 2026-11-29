@@ -1,0 +1,33 @@
+{
+  "status": "completed",
+  "training_started": true,
+  "model_forward_executed": true,
+  "optimizer_steps": 7620,
+  "parameter_counts": {
+    "total": 94570118,
+    "trainable": 28549894,
+    "frozen": 66020224,
+    "trainable_percent": 30.18912802879235
+  },
+  "device": {
+    "used_device": "cpu",
+    "torch_version": "2.11.0+cpu",
+    "torch_cuda_build": null,
+    "cuda_available": false,
+    "gpu_inventory": "NVIDIA GeForce RTX 3050 6GB Laptop GPU, 6144 MiB, 591.74",
+    "cpu_threads": 4,
+    "python_executable": "D:\\Mandarin-APP\\.venv\\Scripts\\python.exe",
+    "torch_file": "C:\\Users\\Owen\\AppData\\Local\\Programs\\Python\\Python310\\lib\\site-packages\\torch\\__init__.py",
+    "project_interpreter_verified": true
+  },
+  "frozen_parameters_sha256": "f580e34bf6596861e661618a146238f06c07a4fdf051448970b9f8cdbc1a4ad7",
+  "source_checkpoint_unchanged": true,
+  "manifests_unchanged": true,
+  "optimizer_contains_only_trainable_parameters": true,
+  "dynamic_padding_checked": true,
+  "gpu_training_memory_tested": false,
+  "model_device": "cpu",
+  "training_batch_device": "cpu",
+  "run_id": "dee5c320293040c183dd306d2d8814bb",
+  "frozen_parameters_unchanged": true
+}

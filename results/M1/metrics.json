@@ -1,0 +1,115 @@
+{
+  "model": "M1 partial fine-tuning Tone.me",
+  "evaluation_split": "validation",
+  "condition": "clean_no_augmentation",
+  "num_samples": 1444,
+  "speakers": [
+    2
+  ],
+  "metrics": {
+    "loss": 0.38650029643920136,
+    "accuracy": 0.9092797783933518,
+    "macro_precision": 0.9253044122772529,
+    "macro_recall": 0.9022064800740242,
+    "macro_f1": 0.9091112167288788
+  },
+  "macro_labels": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "mapping": {
+    "0": "reserved",
+    "1": "tone_1",
+    "2": "tone_2",
+    "3": "tone_3",
+    "4": "tone_4",
+    "5": "neutral_tone"
+  },
+  "decision_rule": "argmax over all six outputs; 0/5 count as errors",
+  "best_epoch": 10,
+  "epochs_completed": 10,
+  "training_seconds": 5825.3227756,
+  "early_stopped": false,
+  "checkpoint": "C:/Users/Owen/MandaTone-artifacts/M1/best/model.safetensors",
+  "checkpoint_sha256": "03e35c8d87ea1271ef9b5952964fb4572a1a5e3e6cb7b682bbc19d205a23ad56",
+  "source_checkpoint_sha256": "450152aa8b1310bdde13aa5e67e1bdf5f5a34ffa623d9b83576987317ae5d719",
+  "manifest_sha256": {
+    "train": "9e517ef1839295ae3ba4457f9ed4cc47271e50d4d6e8cda644583271ad2b85ec",
+    "validation": "a10adebf900b05ac7d04481ffb2edc1f8fab206357118b4f42e8284857ef02bc"
+  },
+  "frozen_parameters_unchanged": true,
+  "pretrained_checkpoint_unchanged": true,
+  "validation_batch_size": 1,
+  "out_of_scope_predictions": 0,
+  "prediction_label_counts": {
+    "0": 0,
+    "1": 399,
+    "2": 261,
+    "3": 500,
+    "4": 284,
+    "5": 0
+  },
+  "parameter_counts": {
+    "total": 94570118,
+    "trainable": 28549894,
+    "frozen": 66020224,
+    "trainable_percent": 30.18912802879235
+  },
+  "device": {
+    "used_device": "cpu",
+    "torch_version": "2.11.0+cpu",
+    "torch_cuda_build": null,
+    "cuda_available": false,
+    "gpu_inventory": "NVIDIA GeForce RTX 3050 6GB Laptop GPU, 6144 MiB, 591.74",
+    "cpu_threads": 4,
+    "python_executable": "D:\\Mandarin-APP\\.venv\\Scripts\\python.exe",
+    "torch_file": "C:\\Users\\Owen\\AppData\\Local\\Programs\\Python\\Python310\\lib\\site-packages\\torch\\__init__.py",
+    "project_interpreter_verified": true
+  },
+  "test_set_used": false,
+  "augmentation_applied": false,
+  "per_class": [
+    {
+      "tone": 1,
+      "precision": 0.9598997493734336,
+      "recall": 0.9503722084367245,
+      "f1-score": 0.9551122194513716,
+      "support": 403
+    },
+    {
+      "tone": 2,
+      "precision": 0.946360153256705,
+      "recall": 0.8606271777003485,
+      "f1-score": 0.9014598540145985,
+      "support": 287
+    },
+    {
+      "tone": 3,
+      "precision": 0.802,
+      "recall": 0.975669099756691,
+      "f1-score": 0.8803512623490669,
+      "support": 411
+    },
+    {
+      "tone": 4,
+      "precision": 0.9929577464788732,
+      "recall": 0.8221574344023324,
+      "f1-score": 0.8995215311004785,
+      "support": 343
+    }
+  ],
+  "artifact_locations": {
+    "artifact_root": "C:\\Users\\Owen\\MandaTone-artifacts\\M1",
+    "model_dir": "C:\\Users\\Owen\\MandaTone-artifacts\\M1\\best",
+    "resume_checkpoint": "C:\\Users\\Owen\\MandaTone-artifacts\\M1\\last\\resume.pt",
+    "results_dir": "C:\\Users\\Owen\\MandaTone-artifacts\\M1\\results"
+  },
+  "resume_checkpoint": "C:\\Users\\Owen\\MandaTone-artifacts\\M1\\last\\resume.pt",
+  "run_id": "dee5c320293040c183dd306d2d8814bb",
+  "training_completed": true,
+  "stop_reason": "maximum_epochs_reached",
+  "gpu_execution_tested": false,
+  "artifact_verification": "C:\\Users\\Owen\\MandaTone-artifacts\\M1\\results\\verification.json"
+}

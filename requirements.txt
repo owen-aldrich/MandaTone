@@ -1,0 +1,18 @@
+# Python 3.10+; install into the project .venv.
+# For CUDA, install matching torch/torchaudio wheels using the PyTorch selector.
+torch==2.11.0
+torchaudio==2.11.0
+transformers==4.57.6
+huggingface_hub==0.36.2
+safetensors==0.7.0
+funasr==1.4.29
+numpy==1.26.4
+umap-learn==0.5.9.post2
+pandas==2.3.3
+openpyxl==3.1.5
+matplotlib==3.7.2
+soundfile==0.14.0
+scipy==1.15.3
+scikit-learn==1.6.1
+notebook==7.5.6
+ipykernel==7.2.0

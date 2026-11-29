@@ -1,0 +1,97 @@
+{
+  "model": "M0 pretrained Tone.me",
+  "model_id": "cge7/wav2vec2-base-version3",
+  "evaluation_split": "validation",
+  "condition": "clean_no_augmentation",
+  "num_samples": 1444,
+  "speakers": [
+    2
+  ],
+  "metrics": {
+    "accuracy": 0.6488919667590027,
+    "macro_precision": 0.7640626130500181,
+    "macro_recall": 0.6856130043567538,
+    "macro_f1": 0.6319927127901518
+  },
+  "macro_labels": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "prediction_label_counts": {
+    "0": 0,
+    "1": 280,
+    "2": 732,
+    "3": 82,
+    "4": 350,
+    "5": 0
+  },
+  "out_of_scope_predictions": 0,
+  "mapping": {
+    "0": "reserved",
+    "1": "tone_1",
+    "2": "tone_2",
+    "3": "tone_3",
+    "4": "tone_4",
+    "5": "neutral_tone"
+  },
+  "decision_rule": "argmax over all original six classes; predictions 0/5 are errors",
+  "manifest": "datasets/processed/validation.csv",
+  "manifest_sha256": "a10adebf900b05ac7d04481ffb2edc1f8fab206357118b4f42e8284857ef02bc",
+  "checkpoint": "models/pretrained/toneme-wav2vec2-base-version3/model.safetensors",
+  "checkpoint_sha256": "450152aa8b1310bdde13aa5e67e1bdf5f5a34ffa623d9b83576987317ae5d719",
+  "weights_and_state_unchanged": true,
+  "device": "cpu",
+  "inference_batch_size": 1,
+  "inference_seconds": 150.38193869999668,
+  "sample_rate_hz": 16000,
+  "padding": false,
+  "truncation": false,
+  "preprocessing_repeated": false,
+  "augmentation_applied": false,
+  "test_set_used": false,
+  "easiest_tone_by_recall": 2,
+  "hardest_tone_by_recall": 3,
+  "most_confused_pair": {
+    "true_tone": 3,
+    "predicted_tone": 2,
+    "count": 305
+  },
+  "per_class": [
+    {
+      "tone": 1,
+      "precision": 0.9928571428571429,
+      "recall": 0.6898263027295285,
+      "f1-score": 0.8140556368960469,
+      "support": 403
+    },
+    {
+      "tone": 2,
+      "precision": 0.3907103825136612,
+      "recall": 0.9965156794425087,
+      "f1-score": 0.5613346418056918,
+      "support": 287
+    },
+    {
+      "tone": 3,
+      "precision": 0.7926829268292683,
+      "recall": 0.15815085158150852,
+      "f1-score": 0.26369168356997974,
+      "support": 411
+    },
+    {
+      "tone": 4,
+      "precision": 0.88,
+      "recall": 0.8979591836734694,
+      "f1-score": 0.8888888888888888,
+      "support": 343
+    }
+  ],
+  "library_versions": {
+    "torch": "2.11.0",
+    "transformers": "4.57.6",
+    "scikit-learn": "1.6.1",
+    "soundfile": "0.14.0"
+  }
+}
