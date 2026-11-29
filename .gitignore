@@ -1,6 +1,7 @@
 # Downloaded model weights and datasets
 /models/
 /datasets/
+/experiments/
 
 # Local caches and environments
 .cache/
@@ -21,3 +22,8 @@ venv/
 # Operating system files
 .DS_Store
 Thumbs.db
+
+# Large optimization checkpoint payloads; keep trial reports publishable.
+/results/M2/**/last.pt
+/results/M2/**/last.pt.tmp
+/results/M2/**/best/

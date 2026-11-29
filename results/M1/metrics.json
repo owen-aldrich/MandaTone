@@ -32,7 +32,7 @@
   "epochs_completed": 10,
   "training_seconds": 5825.3227756,
   "early_stopped": false,
-  "checkpoint": "C:/Users/Owen/MandaTone-artifacts/M1/best/model.safetensors",
+  "checkpoint": "D:/Mandarin-APP/models/M1/model.safetensors",
   "checkpoint_sha256": "03e35c8d87ea1271ef9b5952964fb4572a1a5e3e6cb7b682bbc19d205a23ad56",
   "source_checkpoint_sha256": "450152aa8b1310bdde13aa5e67e1bdf5f5a34ffa623d9b83576987317ae5d719",
   "manifest_sha256": {
@@ -102,14 +102,17 @@
   ],
   "artifact_locations": {
     "artifact_root": "C:\\Users\\Owen\\MandaTone-artifacts\\M1",
-    "model_dir": "C:\\Users\\Owen\\MandaTone-artifacts\\M1\\best",
+    "model_dir": "D:\\Mandarin-APP\\models\\M1",
     "resume_checkpoint": "C:\\Users\\Owen\\MandaTone-artifacts\\M1\\last\\resume.pt",
-    "results_dir": "C:\\Users\\Owen\\MandaTone-artifacts\\M1\\results"
+    "results_dir": "C:\\Users\\Owen\\MandaTone-artifacts\\M1\\results",
+    "model_dir_relative": "models/M1",
+    "original_training_model_dir": "C:\\Users\\Owen\\MandaTone-artifacts\\M1\\best"
   },
   "resume_checkpoint": "C:\\Users\\Owen\\MandaTone-artifacts\\M1\\last\\resume.pt",
   "run_id": "dee5c320293040c183dd306d2d8814bb",
   "training_completed": true,
   "stop_reason": "maximum_epochs_reached",
   "gpu_execution_tested": false,
-  "artifact_verification": "C:\\Users\\Owen\\MandaTone-artifacts\\M1\\results\\verification.json"
+  "artifact_verification": "C:\\Users\\Owen\\MandaTone-artifacts\\M1\\results\\verification.json",
+  "original_training_checkpoint": "C:/Users/Owen/MandaTone-artifacts/M1/best/model.safetensors"
 }
