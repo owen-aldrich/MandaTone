@@ -144,3 +144,11 @@ Bobot M2 dipilih berdasarkan **clean validation Macro F1 tertinggi**, tie memili
 Kirim folder output lengkap dan notebook yang sudah memiliki output runtime. Untuk inference tidak perlu `last.pt`; cukup folder model M2 terpilih dan processor/config. Path absolut dalam laporan hanya catatan runtime; ketika dipindahkan, gunakan folder output yang dikonfigurasi dan model directory yang dikonfigurasi. Jangan mengirim `.venv` atau checkpoint resume. Model/dataset besar yang dibagikan dalam repository wajib melalui Git LFS; Git biasa hanya menyimpan pointer-nya. Jangan lanjut ke Final Evaluation atau Integration dari notebook M2.
 
 Dataset asli sekarang berada di `datasets/raw/`; folder raw tidak diperlukan untuk menjalankan M2 jika processed lengkap. Notebook berikutnya adalah `06_final_evaluation.ipynb` dan `07_model_integration.ipynb`, keduanya belum dijalankan.
+
+## Catatan input dan reproducibility
+
+Normalisasi input dilakukan per rekaman sebelum padding nol. Processor M1 memakai group normalization tanpa attention mask; validation memakai batch 1 FP32 agar tidak dipengaruhi panjang padding rekaman lain. Training memakai dynamic padding sesuai batch masing-masing trial.
+
+Noise dan SNR diturunkan dari seed 42, path relatif, serta epoch, sehingga variasi setiap rekaman konsisten antar-trial. Noise validation memakai domain seed terpisah, SNR tetap 15 dB, dan tidak berubah antar-epoch. Jika campuran melewati peak 1, seluruh campuran diberi gain yang sama agar tidak clipping; rasio sinyal/noise dipertahankan. Preview audio menormalkan volume untuk playback saja.
+
+Notebook sengaja memakai penjelasan cell singkat. Detail metode, resume, konfigurasi, dan batasan tetap disimpan dalam panduan ini serta kode pendukung.
