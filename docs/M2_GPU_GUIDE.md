@@ -2,7 +2,20 @@
 
 Status: kode disiapkan, belum ada training, tuning, atau hasil M2. Roadmap aktif adalah M0 → M1 → M2 (augmentation + tuning) → Final Evaluation → Integration. M3 tidak dipakai. Notebook lama dipertahankan sebagai arsip.
 
-## File yang perlu dikirim
+## Ambil model dan dataset melalui Git LFS
+
+Model M1 dan processed dataset sudah disertakan melalui Git LFS. Pasang Git LFS pada laptop teman, kemudian:
+
+```powershell
+git lfs install
+git clone https://github.com/owen-aldrich/MandaTone.git
+cd MandaTone
+git lfs pull
+```
+
+Untuk checkout yang sudah ada, `git pull` lalu `git lfs pull`. Jangan mengandalkan Download ZIP untuk payload LFS. Notebook memeriksa ukuran/hash dan file sebelum training. Transfer manual tidak lagi diperlukan jika clone LFS berhasil; daftar di bawah juga dapat dipakai untuk memeriksa kelengkapan atau transfer offline.
+
+## File yang diperlukan
 
 Kirim struktur berikut, dengan nama/path relatif dipertahankan:
 
@@ -35,7 +48,7 @@ Pada laptop Owen, M1 terbaik sudah tersedia di `models/M1/`, SHA-256 weights:
 03e35c8d87ea1271ef9b5952964fb4572a1a5e3e6cb7b682bbc19d205a23ad56
 ```
 
-Salinan run awal masih ada di `C:/Users/Owen/MandaTone-artifacts/M1/best/`; checkpoint optimizer M1 ada di `last/resume.pt` pada folder C tersebut. Kedua lokasi C ini **tidak menjadi dependensi notebook M2**. `results/M1/metrics.json` hanya dipakai memeriksa hash checkpoint dan manifest, bukan membaca path absolut lama di dalamnya. Model/dataset tidak ikut GitHub; kirim terpisah melalui penyimpanan bersama sesuai hak akses.
+Salinan run awal masih ada di `C:/Users/Owen/MandaTone-artifacts/M1/best/`; checkpoint optimizer M1 ada di `last/resume.pt` pada folder C tersebut. Kedua lokasi C ini **tidak menjadi dependensi notebook M2**. `results/M1/metrics.json` hanya dipakai memeriksa hash checkpoint dan manifest, bukan membaca path absolut lama di dalamnya. Model M1 dan processed dataset kini ikut repository melalui Git LFS; dataset raw dan checkpoint resume tetap lokal.
 
 ## Instalasi pada laptop teman
 
@@ -128,6 +141,6 @@ Model terpilih tersimpan di `models/M2/` (atau `MANDATONE_M2_MODEL_DIR`) dengan 
 
 Bobot M2 dipilih berdasarkan **clean validation Macro F1 tertinggi**, tie memilih trial pertama. Noisy validation adalah pemeriksaan robustness terpisah. M1 tetap utuh; `selection.json` merekomendasikan M1 jika M2 tidak meningkatkan clean Macro F1. Jika clean membaik tetapi noisy memburuk, laporkan regresi robustness untuk review, jangan mengklaim noise robustness meningkat. Ini evaluasi penerimaan operasional, bukan ablation M0–M3.
 
-Kirim folder output lengkap dan notebook yang sudah memiliki output runtime. Untuk inference tidak perlu `last.pt`; cukup folder model M2 terpilih dan processor/config. Path absolut dalam laporan hanya catatan runtime; ketika dipindahkan, gunakan folder output yang dikonfigurasi dan model directory yang dikonfigurasi. Jangan mengirim `.venv`, dataset ke repository, atau mengunggah model besar melalui Git biasa. Jangan lanjut ke Final Evaluation atau Integration dari notebook M2.
+Kirim folder output lengkap dan notebook yang sudah memiliki output runtime. Untuk inference tidak perlu `last.pt`; cukup folder model M2 terpilih dan processor/config. Path absolut dalam laporan hanya catatan runtime; ketika dipindahkan, gunakan folder output yang dikonfigurasi dan model directory yang dikonfigurasi. Jangan mengirim `.venv` atau checkpoint resume. Model/dataset besar yang dibagikan dalam repository wajib melalui Git LFS; Git biasa hanya menyimpan pointer-nya. Jangan lanjut ke Final Evaluation atau Integration dari notebook M2.
 
 Dataset asli sekarang berada di `datasets/raw/`; folder raw tidak diperlukan untuk menjalankan M2 jika processed lengkap. Notebook berikutnya adalah `06_final_evaluation.ipynb` dan `07_model_integration.ipynb`, keduanya belum dijalankan.

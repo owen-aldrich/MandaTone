@@ -1,0 +1,4 @@
+models/M1/model.safetensors filter=lfs diff=lfs merge=lfs -text
+datasets/processed/audio/*.wav filter=lfs diff=lfs merge=lfs -text
+# Preserve manifest bytes across Windows/Linux; M1/M2 validate SHA-256.
+datasets/processed/*.csv -text whitespace=cr-at-eol

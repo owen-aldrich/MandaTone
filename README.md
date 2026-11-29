@@ -2,6 +2,23 @@
 
 # MandaTone
 
+## Model M1 dan dataset processed melalui Git LFS
+
+Model terbaik M1 dan dataset processed sekarang disertakan dalam repository. File besar disimpan melalui [Git LFS](https://docs.github.com/en/repositories/working-with-files/managing-large-files/about-git-large-file-storage): `models/M1/model.safetensors` dan 9.078 WAV di `datasets/processed/audio/`. Konfigurasi, processor, dan train/validation/test CSV juga disertakan. Total file model+processed sekitar 757 MiB. CSV dipertahankan byte-for-byte agar hash M1/M2 tetap cocok lintas OS.
+
+```powershell
+git lfs install
+git clone https://github.com/owen-aldrich/MandaTone.git
+cd MandaTone
+git lfs pull
+```
+
+Untuk checkout lama, gunakan `git pull` lalu `git lfs pull`. Pastikan Git LFS terpasang; Download ZIP biasa belum tentu menyertakan payload LFS. Model harus berupa safetensors sekitar 378 MB, bukan file pointer teks kecil. Notebook M2 memeriksa SHA model dan manifest sebelum training. Buat `.venv` sendiri sesuai panduan; folder `.venv` tidak dibagikan.
+
+Dataset raw, pretrained lain pada `models/M0`, hasil model M2, dan checkpoint resume M1 di C tetap lokal. Test CSV/audio ikut tersimpan untuk kelengkapan, tetapi tidak digunakan untuk memilih model M2. Sumber processed: [MCAE-Monosyllable](https://osf.io/h3uem/), dengan label nada dari metadata sumber; model M1 diturunkan dari [Tone.me](https://huggingface.co/cge7/wav2vec2-base-version3). Ketentuan sumber tetap berlaku.
+
+Bagian instruksi transfer manual/lokasi C di bawah merupakan catatan sebelumnya. Untuk perangkat teman, model M1 dan dataset processed kini dapat diambil melalui clone + Git LFS; path default notebook M2 sudah sesuai. [GitHub menjelaskan kuota LFS](https://docs.github.com/en/billing/concepts/product-billing/git-lfs); penggunaan download dihitung pada akun pemilik repository.
+
 ## Struktur project dan tahapan
 
 ```text
@@ -242,7 +259,7 @@ M1 memakai batch 8. Kandidat M2: learning rate 5e-6/1e-5/3e-5, batch 4/8/16, wei
 
 Augmentation: semua 6.093 clean train dipertahankan ditambah 6.093 varian noisy per epoch, on-the-fly. Noise putih/pink sintetis, SNR 10/15/20/25 dB; ini pendekatan awal, belum mewakili semua lingkungan nyata. Tidak ada pitch shifting. Validation clean asli tidak diubah; salinan validation noisy konsisten 15 dB dipakai sebagai robustness check. Test tidak digunakan untuk tuning. Clean Macro F1 menentukan best M2; best M1 tetap cadangan bila M2 tidak membaik. Tidak ada hasil M2 yang tersedia sekarang.
 
-Notebook baru: `notebooks/05_model_optimization.ipynb`; kode pendukung `scripts/m2_optimization.py`. Flag `RUN_OPTIMIZATION=False`, `RUN_PREVIEW=False`; notebook belum dieksekusi. Panduan lengkap CUDA, daftar kiriman, struktur output, dan resume: [docs/M2_GPU_GUIDE.md](docs/M2_GPU_GUIDE.md). Folder model/dataset tidak ikut GitHub. Jangan kirim `.venv`.
+Notebook baru: `notebooks/05_model_optimization.ipynb`; kode pendukung `scripts/m2_optimization.py`. Flag `RUN_OPTIMIZATION=False`, `RUN_PREVIEW=False`; notebook belum dieksekusi. Panduan lengkap CUDA, daftar kiriman, struktur output, dan resume: [docs/M2_GPU_GUIDE.md](docs/M2_GPU_GUIDE.md). Model M1 dan processed dataset ikut GitHub melalui Git LFS; raw/pretrained lain/checkpoint resume tetap lokal. Jangan kirim `.venv`.
 
 Mapping enam label output Tone.me telah ditelusuri melalui kode pembuat model seperti dijelaskan di atas. Evaluasi M0 seluruh dataset belum dijalankan dan tidak ada perubahan pada classifier atau konfigurasi pretrained.
 
@@ -411,7 +428,7 @@ Pemeriksaan aktual sebelum pemuatan model pada run yang berjalan: RAM total 19,7
 
 ### Lokasi model M1 terbaru
 
-Model terbaik kini tersedia juga di `models/M1/` pada root proyek: `model.safetensors`, `config.json`, dan `preprocessor_config.json`. Salinan ini sudah diverifikasi SHA-256 sama dengan model terbaik hasil training. File lokasi dan metadata hasil di `results/M1/` proyek mengarah ke model lokal tersebut. Model/dataset tetap dikecualikan dari GitHub.
+Model terbaik kini tersedia juga di `models/M1/` pada root proyek: `model.safetensors`, `config.json`, dan `preprocessor_config.json`. Salinan ini sudah diverifikasi SHA-256 sama dengan model terbaik hasil training. File lokasi dan metadata hasil di `results/M1/` proyek mengarah ke model lokal tersebut. Model M1 dan processed dataset dibagikan melalui Git LFS; model lain dan raw tetap lokal.
 
 Checkpoint resume dan laporan lengkap tetap di C. Model asli hasil run di C dipertahankan sebagai salinan cadangan; struktur di bawah mencatat penyimpanan saat training. Tidak ada training ulang.
 
@@ -424,9 +441,9 @@ C:/Users/Owen/MandaTone-artifacts/M1/
   results/              # konfigurasi, progress, history, metrik, prediksi, grafik
 ```
 
-File `results/M1/artifact_locations.json` dalam proyek menunjuk ke ketiga lokasi tersebut. `results/M1/training_config.json` dan `preflight.json` berisi salinan metadata kecil; model/audio tidak digandakan ke D. Notebook 06 nantinya membaca lokasi model terbaik dari file lokasi, lalu memakai `AutoModelForAudioClassification.from_pretrained(model_dir)` dan processor yang disimpan. Model safetensors bisa dipakai pada CPU atau GPU yang sudah memiliki PyTorch CUDA tanpa training ulang. GPU tidak diuji pada run CPU ini.
+File `results/M1/artifact_locations.json` dalam proyek menunjuk ke ketiga lokasi tersebut. `results/M1/training_config.json` dan `preflight.json` berisi salinan metadata kecil; model/audio yang dibagikan tersedia di folder proyek; checkpoint resume tetap pada C. Notebook 06 nantinya membaca lokasi model terbaik dari file lokasi, lalu memakai `AutoModelForAudioClassification.from_pretrained(model_dir)` dan processor yang disimpan. Model safetensors bisa dipakai pada CPU atau GPU yang sudah memiliki PyTorch CUDA tanpa training ulang. GPU tidak diuji pada run CPU ini.
 
-Salinan laporan, prediksi, riwayat training, dan grafik M1 tersedia di `results/M1/` proyek agar hasil dapat dibaca langsung setelah clone dari GitHub. File lokasi mencatat penyimpanan pada komputer pengembangan; sesuaikan path jika model dipindahkan ke perangkat lain. Bobot model, dataset, dan checkpoint resume tidak ikut diunggah ke GitHub.
+Salinan laporan, prediksi, riwayat training, dan grafik M1 tersedia di `results/M1/` proyek agar hasil dapat dibaca langsung setelah clone dari GitHub. File lokasi mencatat penyimpanan pada komputer pengembangan; sesuaikan path jika model dipindahkan ke perangkat lain. Best model M1 dan dataset processed ikut GitHub melalui Git LFS; checkpoint resume dan raw tidak diunggah.
 
 ### Resume training
 
@@ -473,7 +490,7 @@ Pada workspace pengembangan, dataset asli tersedia di `datasets/raw/OMPAL-corpus
 
 ## Setelah clone dari GitHub
 
-Folder `models/`, `datasets/`, dan cache lokal dikecualikan melalui `.gitignore`. File tersebut tetap tersimpan pada komputer pengembangan, tetapi tidak ikut diunggah ke repository.
+Best M1 pada `models/M1/` dan dataset `datasets/processed/` disertakan dalam repository melalui Git LFS. Dataset raw, model lainnya, cache, dan checkpoint resume tetap dikecualikan. Gunakan clone dengan Git LFS seperti petunjuk di awal README.
 
 Untuk menjalankan notebook pada komputer lain:
 

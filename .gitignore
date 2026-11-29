@@ -1,6 +1,19 @@
-# Downloaded model weights and datasets
-/models/
-/datasets/
+# Share only the best M1 and processed dataset; keep raw/other model weights local.
+/models/*
+!/models/M1/
+/models/M1/*
+!/models/M1/model.safetensors
+!/models/M1/config.json
+!/models/M1/preprocessor_config.json
+/datasets/*
+!/datasets/processed/
+/datasets/processed/*
+!/datasets/processed/audio/
+!/datasets/processed/train.csv
+!/datasets/processed/validation.csv
+!/datasets/processed/test.csv
+/datasets/processed/audio/*
+!/datasets/processed/audio/*.wav
 /experiments/
 
 # Local caches and environments
