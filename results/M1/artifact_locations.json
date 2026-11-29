@@ -1,8 +1,6 @@
 {
-  "artifact_root": "C:\\Users\\Owen\\MandaTone-artifacts\\M1",
-  "model_dir": "D:\\Mandarin-APP\\models\\M1",
-  "resume_checkpoint": "C:\\Users\\Owen\\MandaTone-artifacts\\M1\\last\\resume.pt",
-  "results_dir": "C:\\Users\\Owen\\MandaTone-artifacts\\M1\\results",
-  "model_dir_relative": "models/M1",
-  "original_training_model_dir": "C:\\Users\\Owen\\MandaTone-artifacts\\M1\\best"
+  "artifact_root": "C:\\Users\\klaus\\MandaTone-artifacts\\M1",
+  "model_dir": "C:\\Users\\klaus\\MandaTone\\models\\M1",
+  "resume_checkpoint": "C:\\Users\\klaus\\MandaTone-artifacts\\M1\\last\\resume.pt",
+  "results_dir": "C:\\Users\\klaus\\MandaTone-artifacts\\M1\\results"
 }

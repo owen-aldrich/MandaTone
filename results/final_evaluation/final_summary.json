@@ -1,0 +1,26 @@
+{
+  "model_directory": "C:\\Users\\klaus\\MandaTone\\models\\M1",
+  "classifier_output_classes": 6,
+  "target_tones": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "test_samples_requested": 1541,
+  "evaluated_samples": 1541,
+  "failed_samples": 0,
+  "evaluation_complete": true,
+  "noise_type": "Gaussian white noise",
+  "noise_snr_db": 20,
+  "clean_accuracy": 0.9007138221933809,
+  "noisy_accuracy": 0.8890330953926022,
+  "accuracy_drop_percentage_points": 1.1680726800778696,
+  "clean_macro_f1": 0.9018820126598326,
+  "noisy_macro_f1": 0.8895080595962249,
+  "most_difficult_tone_clean": 2,
+  "most_difficult_tone_noisy": 2,
+  "noise_is_synthetic": true,
+  "training_performed": false,
+  "warning": "Checkpoint menghasilkan 6 kelas, sedangkan target test berisi nada 1-4. Pastikan mapping kelas sesuai training."
+}
