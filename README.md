@@ -49,7 +49,6 @@ MandaTone/
 │   ├── M2/
 │   ├── final_evaluation/
 │   └── data_preparation/
-├── scripts/
 ├── docs/
 ├── application/
 ├── .venv/
@@ -77,7 +76,7 @@ Notebook 01 dan 02 dapat dijalankan dari root project maupun folder `notebooks`;
 
 Nama proyek adalah MandaTone; folder kerja pada laptop ini tetap `D:/Mandarin-APP` agar interpreter `.venv`, kernel Jupyter, dan checkpoint resume tidak terganggu. Notebook aktif sudah berurutan 01–07. Template lama tersimpan di `notebooks/archive/`, bukan dihapus.
 
-`models/M0/` menampung model pretrained Tone.me dan Paraformer asli; `models/M1/` berisi best M1. Laporan validation/preprocessing dipertahankan di `results/data_preparation/`. Folder `scripts`, `docs`, dan `application` tetap diperlukan sebagai pendukung. `results/M2/` dan `results/final_evaluation/` masih kosong (placeholder), bukan hasil eksperimen.
+`models/M0/` menampung model pretrained Tone.me dan Paraformer asli; `models/M1/` berisi best M1. Laporan validation/preprocessing dipertahankan di `results/data_preparation/`. Folder `docs` dan `application` tetap dipertahankan sebagai pendukung. `results/M2/` dan `results/final_evaluation/` masih kosong (placeholder), bukan hasil eksperimen.
 
 Manifest `train.csv`, `validation.csv`, `test.csv`, audio processed, bobot model, dan hasil M0/M1 tidak ditulis ulang. Karena itu hash manifest untuk M1/M2 dan resume tetap sama. Kolom `source_audio_path` pada manifest/laporan lama adalah provenance run sebelum migrasi; untuk menelusuri raw, ubah prefix `datasets/MCAE-Monosyllable/` menjadi `datasets/raw/MCAE-Monosyllable/`. Kolom `audio_path` yang dipakai training tetap valid dan tidak berubah. Notebook 02 memiliki resolver kompatibilitas saat membaca laporan raw lama; manifest yang sudah tersedia diprioritaskan agar provenance/hash tidak berganti hanya karena pemindahan folder.
 
@@ -259,7 +258,7 @@ M1 memakai batch 8. Kandidat M2: learning rate 5e-6/1e-5/3e-5, batch 4/8/16, wei
 
 Augmentation: semua 6.093 clean train dipertahankan ditambah 6.093 varian noisy per epoch, on-the-fly. Noise putih/pink sintetis, SNR 10/15/20/25 dB; ini pendekatan awal, belum mewakili semua lingkungan nyata. Tidak ada pitch shifting. Validation clean asli tidak diubah; salinan validation noisy konsisten 15 dB dipakai sebagai robustness check. Test tidak digunakan untuk tuning. Clean Macro F1 menentukan best M2; best M1 tetap cadangan bila M2 tidak membaik. Tidak ada hasil M2 yang tersedia sekarang.
 
-Notebook baru: `notebooks/05_model_optimization.ipynb`; kode pendukung `scripts/m2_optimization.py`. Flag `RUN_OPTIMIZATION=False`, `RUN_PREVIEW=False`; notebook belum dieksekusi. Panduan lengkap CUDA, daftar kiriman, struktur output, dan resume: [docs/M2_GPU_GUIDE.md](docs/M2_GPU_GUIDE.md). Model M1 dan processed dataset ikut GitHub melalui Git LFS; raw/pretrained lain/checkpoint resume tetap lokal. Jangan kirim `.venv`.
+Notebook M2: `notebooks/05_model_optimization.ipynb`. Seluruh kode augmentasi, tuning, training, evaluasi, dan resume berada langsung dalam cell notebook; tidak ada file Python pendukung. Flag `RUN_OPTIMIZATION=False`, `RUN_PREVIEW=False`; notebook belum dieksekusi. Panduan lengkap CUDA, daftar kiriman, struktur output, dan resume: [docs/M2_GPU_GUIDE.md](docs/M2_GPU_GUIDE.md). Model M1 dan processed dataset ikut GitHub melalui Git LFS; raw/pretrained lain/checkpoint resume tetap lokal. Jangan kirim `.venv`.
 
 Mapping enam label output Tone.me telah ditelusuri melalui kode pembuat model seperti dijelaskan di atas. Evaluasi M0 seluruh dataset belum dijalankan dan tidak ada perubahan pada classifier atau konfigurasi pretrained.
 
@@ -500,3 +499,9 @@ Untuk menjalankan notebook pada komputer lain:
 4. Jalankan `notebooks/01_model_setup.ipynb` dari folder project. Dataset tidak diperlukan untuk pemeriksaan pemuatan kedua model ini.
 
 Untuk memperoleh OMPAL, unduh arsip dari [repository sumber](https://github.com/phantomhsieh/OMPAL-corpus/tree/98df343ab6e0b1523c45720f8bcec512e689e35b) dan simpan isinya di `datasets/raw/OMPAL-corpus/`. Pertahankan README, lisensi CC BY 4.0, dan informasi sitasi dari sumber.
+
+## Susunan notebook M2 mandiri
+
+Notebook 05 sekarang memuat seluruh kode dalam satu file, dengan header bernomor dan penjelasan 1?2 kalimat. Bagian 5 berisi Data Augmentation, 6 contoh audio, 7 konfigurasi tuning, 11 training per trial/resume, 12 pencarian dan pemilihan model, serta 13 flag menjalankan optimasi. Metode dan kandidat tetap sama; file helper Python sudah dihapus.
+
+Simpan notebook sebelum Run All. Resume memeriksa hash cell definisi kode notebook, model, dan manifest; perubahan header, output, atau flag Run tidak mengubah hash implementasi. Jika kode fungsi diubah, tinjau konfigurasi dan gunakan run baru bila checkpoint tidak kompatibel. M2 tetap belum dijalankan.

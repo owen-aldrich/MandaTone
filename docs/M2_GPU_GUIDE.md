@@ -22,7 +22,6 @@ Kirim struktur berikut, dengan nama/path relatif dipertahankan:
 ```text
 MandaTone/
   notebooks/05_model_optimization.ipynb
-  scripts/m2_optimization.py
   requirements.txt
   README.md
   docs/M2_GPU_GUIDE.md
@@ -151,4 +150,10 @@ Normalisasi input dilakukan per rekaman sebelum padding nol. Processor M1 memaka
 
 Noise dan SNR diturunkan dari seed 42, path relatif, serta epoch, sehingga variasi setiap rekaman konsisten antar-trial. Noise validation memakai domain seed terpisah, SNR tetap 15 dB, dan tidak berubah antar-epoch. Jika campuran melewati peak 1, seluruh campuran diberi gain yang sama agar tidak clipping; rasio sinyal/noise dipertahankan. Preview audio menormalkan volume untuk playback saja.
 
-Notebook sengaja memakai penjelasan cell singkat. Detail metode, resume, konfigurasi, dan batasan tetap disimpan dalam panduan ini serta kode pendukung.
+Notebook sengaja memakai penjelasan cell singkat. Detail metode, resume, konfigurasi, dan batasan tetap disimpan dalam panduan ini serta cell kode notebook.
+
+## Kode langsung dalam notebook 05
+
+Tidak perlu file `.py` pendukung. Jalankan cell dari bagian 1 hingga 14 secara berurutan; bagian 15 menyediakan contoh pemuatan model. Bagian 5 adalah augmentasi audio, bagian 7 kandidat hyperparameter, bagian 11 training/resume satu trial, bagian 12 loop tuning/pemilihan, dan bagian 13 tombol eksekusi melalui flag.
+
+Simpan notebook sebelum mengaktifkan run dan sebelum Run All. Sidik implementasi diambil dari cell definisi fungsi yang tersimpan, tanpa header/output/flag Run, agar resume tidak bergantung pada `__file__` atau direktori scripts. Jika mengubah fungsi, restart kernel dan review checkpoint; jangan melanjutkan run dengan algoritme berbeda secara diam-diam.
