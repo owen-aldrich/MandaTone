@@ -44,7 +44,7 @@
   "weights_and_state_unchanged": true,
   "device": "cpu",
   "inference_batch_size": 1,
-  "inference_seconds": 187.12290670000948,
+  "inference_seconds": 191.1428894000128,
   "sample_rate_hz": 16000,
   "padding": false,
   "truncation": false,
