@@ -1,0 +1,114 @@
+{
+  "winning_trial": {
+    "id": "T02",
+    "lr": 5e-06,
+    "batch_size": 4,
+    "weight_decay": 0.05,
+    "status": "completed",
+    "best_epoch": 2,
+    "clean": {
+      "loss": 0.3737432075213997,
+      "accuracy": 0.9113573407202216,
+      "macro_precision": 0.9338383148887928,
+      "macro_recall": 0.9056005741550646,
+      "macro_f1": 0.9133933821357934
+    },
+    "noisy": {
+      "loss": 0.353765922910893,
+      "accuracy": 0.8885041551246537,
+      "macro_precision": 0.9077661117327087,
+      "macro_recall": 0.8835284313923644,
+      "macro_f1": 0.889486888790464
+    },
+    "signature": {
+      "run": {
+        "m1_sha256": "03e35c8d87ea1271ef9b5952964fb4572a1a5e3e6cb7b682bbc19d205a23ad56",
+        "m1_config_sha256": "42d103c9e2cdb864edfec09fd329481180f320b9652e836296f6e609c8a94fe8",
+        "processor_sha256": "731e3bf65dc2d31af0263dcf8eb9119902c102753bf5b7e25a9204eea7ae5ac1",
+        "train_sha256": "9e517ef1839295ae3ba4457f9ed4cc47271e50d4d6e8cda644583271ad2b85ec",
+        "validation_sha256": "a10adebf900b05ac7d04481ffb2edc1f8fab206357118b4f42e8284857ef02bc",
+        "policy": {
+          "seed": 42,
+          "max_epochs": 6,
+          "precision": "bf16",
+          "train_snr_db": [
+            10,
+            15,
+            20,
+            25
+          ],
+          "noisy_validation_snr_db": 15
+        },
+        "trials": [
+          {
+            "id": "T01",
+            "lr": 1e-05,
+            "batch_size": 8,
+            "weight_decay": 0.01
+          },
+          {
+            "id": "T02",
+            "lr": 5e-06,
+            "batch_size": 4,
+            "weight_decay": 0.05
+          },
+          {
+            "id": "T03",
+            "lr": 3e-05,
+            "batch_size": 16,
+            "weight_decay": 0.1
+          },
+          {
+            "id": "T04",
+            "lr": 5e-06,
+            "batch_size": 8,
+            "weight_decay": 0.1
+          },
+          {
+            "id": "T05",
+            "lr": 1e-05,
+            "batch_size": 16,
+            "weight_decay": 0.05
+          },
+          {
+            "id": "T06",
+            "lr": 3e-05,
+            "batch_size": 4,
+            "weight_decay": 0.01
+          }
+        ],
+        "implementation_sha256": "34d822e52f00dd8ceb988d267fc31e645acdd20df1297c9d8ac5e26a801b11bf"
+      },
+      "trial": {
+        "id": "T02",
+        "lr": 5e-06,
+        "batch_size": 4,
+        "weight_decay": 0.05
+      },
+      "precision": "bf16"
+    },
+    "epochs_completed": 5,
+    "seconds": 1768.503507599933
+  },
+  "best_model": "C:\\Users\\klaus\\MandaTone\\models\\M2",
+  "m1_model": "C:\\Users\\klaus\\MandaTone\\models\\M1",
+  "m1_clean": {
+    "loss": 0.38649332690938865,
+    "accuracy": 0.9092797783933518,
+    "macro_precision": 0.9253044122772529,
+    "macro_recall": 0.9022064800740242,
+    "macro_f1": 0.9091112167288788
+  },
+  "m1_noisy": {
+    "loss": 0.49611437782787965,
+    "accuracy": 0.8434903047091413,
+    "macro_precision": 0.8470989689137765,
+    "macro_recall": 0.8401336687232989,
+    "macro_f1": 0.8420792657875342
+  },
+  "recommended_model": "M2",
+  "clean_macro_f1_improved": true,
+  "requires_robustness_review": false,
+  "noisy_macro_f1_improved": true,
+  "note": "Clean Macro F1 selects M2. Noisy validation is a separate robustness check; retain M1 if clean does not improve. Test set untouched."
+}

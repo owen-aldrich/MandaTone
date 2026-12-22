@@ -1,0 +1,24 @@
+{
+  "model": "M1",
+  "total_test_samples": 1541,
+  "evaluated_samples": 1541,
+  "failed_samples": 0,
+  "evaluation_complete": true,
+  "noise_type": "Gaussian white noise",
+  "noise_snr_db": 20,
+  "clean_accuracy": 0.9007138221933809,
+  "noisy_accuracy": 0.8890330953926022,
+  "accuracy_drop_percentage_points": 1.1680726800778696,
+  "clean_macro_f1": 0.9018820126598326,
+  "noisy_macro_f1": 0.8895080595962249,
+  "training_performed": false,
+  "classifier_num_labels": 6,
+  "classifier_id2label": {
+    "0": "0",
+    "1": "1",
+    "2": "2",
+    "3": "3",
+    "4": "4",
+    "5": "5"
+  }
+}

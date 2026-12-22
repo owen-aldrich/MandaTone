@@ -1,0 +1,105 @@
+{
+  "models": [
+    "M1",
+    "M2"
+  ],
+  "m1_summary": {
+    "model": "M1",
+    "total_test_samples": 1541,
+    "evaluated_samples": 1541,
+    "failed_samples": 0,
+    "evaluation_complete": true,
+    "noise_type": "Gaussian white noise",
+    "noise_snr_db": 20,
+    "clean_accuracy": 0.9007138221933809,
+    "noisy_accuracy": 0.8890330953926022,
+    "accuracy_drop_percentage_points": 1.1680726800778696,
+    "clean_macro_f1": 0.9018820126598326,
+    "noisy_macro_f1": 0.8895080595962249,
+    "training_performed": false,
+    "classifier_num_labels": 6,
+    "classifier_id2label": {
+      "0": "0",
+      "1": "1",
+      "2": "2",
+      "3": "3",
+      "4": "4",
+      "5": "5"
+    }
+  },
+  "m2_summary": {
+    "model": "M2",
+    "model_directory": "C:\\Users\\klaus\\MandaTone\\models\\M2",
+    "test_csv": "C:\\Users\\klaus\\MandaTone\\datasets\\processed\\test.csv",
+    "total_test_samples": 1541,
+    "evaluated_samples": 1541,
+    "failed_samples": 0,
+    "evaluation_complete": true,
+    "noise_type": "Gaussian white noise",
+    "noise_snr_db": 20,
+    "clean_accuracy": 0.890330953926022,
+    "noisy_accuracy": 0.8786502271252433,
+    "accuracy_drop_percentage_points": 1.1680726800778696,
+    "clean_macro_f1": 0.8928811486098529,
+    "noisy_macro_f1": 0.8810563855587494,
+    "most_difficult_tone_clean": 2,
+    "most_difficult_tone_noisy": 2,
+    "training_performed": false,
+    "classifier_num_labels": 6,
+    "classifier_id2label": {
+      "0": "0",
+      "1": "1",
+      "2": "2",
+      "3": "3",
+      "4": "4",
+      "5": "5"
+    },
+    "note": "Prediksi kelas di luar tone 1-4 dihitung salah pada accuracy. Confusion matrix mencakup seluruh output classifier."
+  },
+  "comparison_metrics": [
+    {
+      "Metric": "Accuracy (Clean)",
+      "M1": 90.07138221933809,
+      "M2": 89.0330953926022,
+      "Difference_M2_minus_M1": -1.0382868267358845,
+      "Unit": "%",
+      "Better_Model": "M1"
+    },
+    {
+      "Metric": "Accuracy (Noisy)",
+      "M1": 88.90330953926022,
+      "M2": 87.86502271252434,
+      "Difference_M2_minus_M1": -1.0382868267358845,
+      "Unit": "%",
+      "Better_Model": "M1"
+    },
+    {
+      "Metric": "Macro F1 (Clean)",
+      "M1": 90.18820126598325,
+      "M2": 89.28811486098529,
+      "Difference_M2_minus_M1": -0.900086404997964,
+      "Unit": "%",
+      "Better_Model": "M1"
+    },
+    {
+      "Metric": "Macro F1 (Noisy)",
+      "M1": 88.95080595962249,
+      "M2": 88.10563855587495,
+      "Difference_M2_minus_M1": -0.8451674037475385,
+      "Unit": "%",
+      "Better_Model": "M1"
+    },
+    {
+      "Metric": "Accuracy Drop (percentage points)",
+      "M1": 1.1680726800778696,
+      "M2": 1.1680726800778696,
+      "Difference_M2_minus_M1": 0.0,
+      "Unit": "percentage points",
+      "Better_Model": "Tie"
+    }
+  ],
+  "test_set": "C:\\Users\\klaus\\MandaTone\\datasets\\processed\\test.csv",
+  "training_performed": false,
+  "evaluation_reused": true,
+  "class_mapping_warning": "Periksa classifier output labels terhadap target tone 1-4 sebelum menetapkan kesimpulan akhir."
+}

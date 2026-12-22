@@ -1,0 +1,6 @@
+{
+  "lr": 5e-06,
+  "batch_size": 4,
+  "weight_decay": 0.05,
+  "best_epoch": 2
+}

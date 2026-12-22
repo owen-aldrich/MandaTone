@@ -1,0 +1,66 @@
+{
+  "signature": {
+    "m1_sha256": "03e35c8d87ea1271ef9b5952964fb4572a1a5e3e6cb7b682bbc19d205a23ad56",
+    "m1_config_sha256": "42d103c9e2cdb864edfec09fd329481180f320b9652e836296f6e609c8a94fe8",
+    "processor_sha256": "731e3bf65dc2d31af0263dcf8eb9119902c102753bf5b7e25a9204eea7ae5ac1",
+    "train_sha256": "9e517ef1839295ae3ba4457f9ed4cc47271e50d4d6e8cda644583271ad2b85ec",
+    "validation_sha256": "a10adebf900b05ac7d04481ffb2edc1f8fab206357118b4f42e8284857ef02bc",
+    "policy": {
+      "seed": 42,
+      "max_epochs": 6,
+      "precision": "bf16",
+      "train_snr_db": [
+        10,
+        15,
+        20,
+        25
+      ],
+      "noisy_validation_snr_db": 15
+    },
+    "trials": [
+      {
+        "id": "T01",
+        "lr": 1e-05,
+        "batch_size": 8,
+        "weight_decay": 0.01
+      },
+      {
+        "id": "T02",
+        "lr": 5e-06,
+        "batch_size": 4,
+        "weight_decay": 0.05
+      },
+      {
+        "id": "T03",
+        "lr": 3e-05,
+        "batch_size": 16,
+        "weight_decay": 0.1
+      },
+      {
+        "id": "T04",
+        "lr": 5e-06,
+        "batch_size": 8,
+        "weight_decay": 0.1
+      },
+      {
+        "id": "T05",
+        "lr": 1e-05,
+        "batch_size": 16,
+        "weight_decay": 0.05
+      },
+      {
+        "id": "T06",
+        "lr": 3e-05,
+        "batch_size": 4,
+        "weight_decay": 0.01
+      }
+    ],
+    "implementation_sha256": "34d822e52f00dd8ceb988d267fc31e645acdd20df1297c9d8ac5e26a801b11bf"
+  },
+  "precision_resolved": "bf16",
+  "device": "NVIDIA GeForce RTX 3060 Laptop GPU",
+  "vram_bytes": 6441926656,
+  "torch_version": "2.14.1+cu126",
+  "cuda": "12.6",
+  "selection": "highest clean validation Macro F1; earliest trial on ties"
+}
