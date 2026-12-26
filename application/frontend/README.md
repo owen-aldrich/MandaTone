@@ -27,7 +27,7 @@ Buka http://localhost:5173. Mikrofon hanya diizinkan browser di `localhost` atau
 | M2 lama | Bisa dipilih di Profil, dari `models/M2` |
 | M2 | Dipakai, dari `models/M2_baru` (model bawaan) |
 
-Kalau `models/M2_baru` tidak ada, aplikasi memakai M2 lama. Bobot M1 dan M2 lama diambil dengan `git lfs pull`; `models/M2_baru` belum ada di GitHub. Hasil pengujian M2 baru ada di `results/M2_baru`.
+Kalau `models/M2_baru` tidak ada, aplikasi memakai M2 lama. Bobot ketiga model diambil dengan `git lfs pull`. Hasil pengujian M2 baru ada di `results/M2_baru`.
 
 ## Struktur
 
