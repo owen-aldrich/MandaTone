@@ -1,0 +1,26 @@
+/* Nilai dari Figma "Tone Tone – Desain & Aset". */
+:root {
+  --ground: #CFC7AF;
+  --card: #C6B89E;
+  --paper: #E3DAC6;
+  --line: #B5A47F;
+  --ink: #2B2621;
+  --ink-2: #4A4134;
+  --placeholder: #665A46;
+  --seal: #9D2F24;
+  --seal-ink: #7E241C;
+  --on-seal: #F4EBDA;
+  --good: #3D5A3A;
+  --good-ink: #2F4A2C;
+  --wrong-soft: #EBD5C8;
+  --gold: #E3BF73;
+
+  --serif: 'Noto Serif', 'Noto Serif SC', 'Songti SC', 'SimSun', serif;
+  --han: 'Noto Serif SC', 'Songti SC', 'SimSun', serif;
+  --brush: 'Ma Shan Zheng', 'KaiTi', 'STKaiti', var(--han);
+  --brand: 'Fredoka', 'Nunito', system-ui, sans-serif;
+
+  --gutter: 18px;
+  --fast: 120ms;
+  --normal: 240ms;
+}

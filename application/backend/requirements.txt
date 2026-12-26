@@ -1,0 +1,6 @@
+# Tambahan untuk backend, selain requirements.txt di folder utama.
+fastapi
+uvicorn
+python-multipart
+sherpa-onnx==2.0.4
+pypinyin==0.56.0
